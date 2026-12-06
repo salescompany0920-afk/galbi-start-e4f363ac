@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F6F1E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191613" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A6471F'/%3E%3Cpath d='M18 33l10 10 18-22' fill='none' stroke='%23FFFDF9' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="갈비찜 창업 체크리스트">
+<meta property="og:description" content="계약부터 오픈까지 꼭 할 일만. 체크하면 진행률이 바로 보여요.">
+<meta property="og:image" content="https://salescompany0920-afk.github.io/galbi-start-e4f363ac/og.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="갈비찜 준비">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<title>갈비찜 창업 체크리스트</title>
+<style>
+/* 배치: 한 줄 760px. 위에 진행률과 단계 칩이 붙어 있고, 아래로 체크 항목이 흐른다. */
+:root{
+  /* 색: 종이, 먹, 갈비 양념 빛 강조, 놋쇠 빛 진행 */
+  --bg:#F6F1E8; --surface:#FFFDF9; --surface2:#F1EADF; --ink:#1F1B17; --mute:#665D53; --line:#DFD5C6;
+  --primary:#2B2622; --primary-soft:#ECE4D7; --on-primary:#FFFDF9;
+  --accent:#A6471F; --accent-soft:#FAECE0; --gold:#A8792B;
+  --good:#2F7A55; --good-soft:#E3EFE6; --stop:#B3261E; --stop-soft:#FBE9E6; --warn:#7A5A12; --warn-soft:#F6ECCF;
+  --on-good:#fff; --on-stop:#fff; --on-gold:#1F1B17; --edge:#9A8E7E;
+  --shadow:0 10px 30px rgba(60,45,30,.08);
+  --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+  --display:"Gowun Batang","Nanum Myeongjo",var(--font);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+  --bg:#191613; --surface:#231F1A; --surface2:#2B2620; --ink:#F1EBE1; --mute:#B5AA9B; --line:#3B342B;
+  --primary:#EFE6D8; --primary-soft:#352E26; --on-primary:#1F1B17;
+  --accent:#EDA06F; --accent-soft:#3D2A1D; --gold:#D6B878;
+  --good:#7FC79C; --good-soft:#20332A; --stop:#FF8D83; --stop-soft:#40201E; --warn:#E6C46A; --warn-soft:#3A3014;
+  --on-good:#1F1B17; --on-stop:#1F1B17; --on-gold:#1F1B17; --edge:#857A6C;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#191613; --surface:#231F1A; --surface2:#2B2620; --ink:#F1EBE1; --mute:#B5AA9B; --line:#3B342B;
+  --primary:#EFE6D8; --primary-soft:#352E26; --on-primary:#1F1B17;
+  --accent:#EDA06F; --accent-soft:#3D2A1D; --gold:#D6B878;
+  --good:#7FC79C; --good-soft:#20332A; --stop:#FF8D83; --stop-soft:#40201E; --warn:#E6C46A; --warn-soft:#3A3014;
+  --on-good:#1F1B17; --on-stop:#1F1B17; --on-gold:#1F1B17; --edge:#857A6C;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-wrap:anywhere;word-break:keep-all}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* 머리 */
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(60,45,30,.05)}
+.head{background:var(--surface)}
+.head .row{display:flex;align-items:center;gap:10px;padding:8px 0 2px}
+.brand{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.4px;color:var(--ink);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.save{cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mute);background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;white-space:nowrap}
+.save i{width:7px;height:7px;border-radius:50%;background:var(--good);transition:background .2s}
+.save.busy i{background:var(--warn);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.icon{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:none}
+.icon svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
+.allbar{display:flex;align-items:center;gap:10px;padding:8px 0 8px}
+.allbar .lab{font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+.allbar .pct{font-size:13px;font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.bar{flex:1;height:8px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--accent));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;margin:0 -16px;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 13px;font-size:13.5px;font-weight:700;color:var(--mute);white-space:nowrap;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.chip:active{transform:scale(.96)}
+.chip b{font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--primary);background:var(--primary-soft);border-radius:999px;padding:1px 7px}
+.chip.on{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.chip.on b{background:rgba(128,128,128,.28);color:var(--on-primary)}
+.chip.full b{background:var(--good-soft);color:var(--good)}
+.chip.on.full b{background:rgba(128,128,128,.28);color:var(--on-primary)}
+
+main{padding:16px 0 110px}
+.view{animation:in .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-family:var(--display);font-size:25px;font-weight:700;letter-spacing:-.6px;line-height:1.3;text-wrap:balance}
+h2{font-size:15px;font-weight:800;letter-spacing:-.2px;color:var(--ink);display:flex;align-items:center;gap:8px;margin:22px 0 8px}
+h2 small{font-weight:600;color:var(--mute);font-size:12.5px;margin-left:auto}
+.sub{color:var(--mute);font-size:14.5px;margin-top:4px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+
+/* 홈 */
+.hero{display:flex;gap:18px;align-items:center;padding:18px}
+.ring{position:relative;width:116px;height:116px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11}
+.ring .tr{stroke:var(--surface2)}
+.ring .fg{stroke:url(#rg);stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .num b{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums;color:var(--primary);line-height:1}
+.ring .num span{display:block;font-size:11px;font-weight:700;color:var(--mute);margin-top:3px}
+.hero .txt{min-width:0;flex:1}
+.hero .txt p{color:var(--mute);font-size:14px;margin-top:4px}
+.next{margin-top:12px;display:flex;gap:12px;align-items:center;padding:14px 16px;border-color:var(--accent);background:var(--accent-soft)}
+.next .k{font-size:11.5px;font-weight:800;color:var(--accent);letter-spacing:.3px}
+.next .t{font-weight:700;font-size:15.5px;line-height:1.35}
+.next .w{font-size:12.5px;color:var(--mute)}
+.btn{border:0;border-radius:12px;background:var(--primary);color:var(--on-primary);font-weight:800;font-size:14px;padding:10px 14px;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.warn{background:var(--stop);color:var(--on-stop)}
+.stages{display:grid;gap:10px}
+.st{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px 16px;text-align:left;width:100%;transition:transform .15s,border-color .2s}
+.st:active{transform:scale(.985)}
+.st .no{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--primary-soft);color:var(--primary)}
+.st.full .no{background:var(--good-soft);color:var(--good)}
+.st .nm{font-weight:800;font-size:15.5px}
+.st .ds{font-size:12.5px;color:var(--mute)}
+.st .pc{font-weight:800;font-size:15px;color:var(--primary);font-variant-numeric:tabular-nums}
+.st .bar{grid-column:2 / 4;height:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{padding:12px 14px}
+.fact .k{font-size:12px;font-weight:700;color:var(--mute)}
+.fact .v{font-size:19px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums;margin-top:2px}
+.fact .n{font-size:12.5px;color:var(--mute);margin-top:2px}
+.fact .ok{color:var(--good);font-weight:700}.fact .no2{color:var(--stop);font-weight:700}
+.dates{padding:6px 14px 12px;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.fld{display:flex;flex-direction:column;gap:3px;padding:8px 0;min-width:0}
+.fld label{font-size:12px;font-weight:700;color:var(--mute)}
+.fld .in{display:flex;align-items:center;gap:6px;border:1.5px solid var(--edge);background:var(--surface);border-radius:10px;padding:0 10px;min-height:48px;transition:border-color .2s,box-shadow .2s}
+.fld .in:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.fld input,.fld textarea{border:0;background:transparent;outline:0;width:100%;min-width:0;font-size:16px;font-weight:600;padding:8px 0;font-variant-numeric:tabular-nums}
+.fld textarea{resize:vertical;min-height:44px;font-weight:500;font-size:15px;line-height:1.4}
+.fld .u{font-size:12.5px;color:var(--mute);font-weight:700;white-space:nowrap}
+.fld .dd{font-size:12px;font-weight:800;color:var(--accent);white-space:nowrap}
+
+/* 단계 */
+.shead{padding:16px 18px}
+.shead .meta{display:flex;align-items:center;gap:10px;margin-top:12px}
+.shead .cnt{font-size:13px;font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tog{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mute);background:transparent;border:0;padding:11px 2px}
+.tog i{width:36px;height:21px;border-radius:999px;background:var(--line);position:relative;transition:background .2s;flex:none}
+.tog i::after{content:"";position:absolute;left:2px;top:2px;width:17px;height:17px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.tog[aria-pressed="true"] i{background:var(--primary)}
+.tog[aria-pressed="true"] i::after{transform:translateX(15px)}
+.list{display:grid;gap:8px}
+.it{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:13px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);transition:background .25s,border-color .25s,opacity .25s,box-shadow .25s;scroll-margin-top:110px}
+.it.must{border-left:4px solid var(--stop)}
+.it.done{background:var(--surface2);box-shadow:none}
+.it.done .tt span.t{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--line)}
+.it.flash{animation:flash 1.3s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px var(--accent-soft),0 0 0 5px var(--accent)}100%{box-shadow:none}}
+.hide-done .it.done{display:none}
+.ck{width:30px;height:30px;border-radius:9px;border:2px solid var(--primary);background:var(--surface);display:grid;place-items:center;flex:none;margin-top:1px;transition:background .2s,border-color .2s,transform .2s cubic-bezier(.3,1.6,.5,1)}
+.must .ck{border-color:var(--stop)}
+.ck svg{width:18px;height:18px;fill:none;stroke:var(--on-good);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .28s .05s ease}
+.ck[aria-checked="true"]{background:var(--good);border-color:var(--good);transform:scale(1.06)}
+.ck[aria-checked="true"] svg{stroke-dashoffset:0}
+.ck:active{transform:scale(.88)}
+.bd{min-width:0}
+.tt{font-weight:700;font-size:15.5px;line-height:1.38;cursor:pointer;display:block}
+.badge{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.badge.stop{background:var(--stop-soft);color:var(--stop)}
+.badge.who{background:var(--primary-soft);color:var(--mute)}
+.hint{font-size:13.5px;color:var(--mute);margin-top:2px;line-height:1.45}
+.more,.lnk{border:0;background:transparent;font-size:12.5px;font-weight:800;color:var(--accent);padding:9px 0 3px;display:flex;align-items:center;gap:4px}
+.more svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;transition:transform .25s}
+.more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.fold>div{overflow:hidden;min-height:0}
+.fold.open{grid-template-rows:1fr}
+.dt{font-size:13.5px;color:var(--ink);background:var(--surface2);border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.55}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px;margin-top:4px}
+.calc{margin-top:8px;border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:600;background:var(--primary-soft);color:var(--ink);line-height:1.5}
+.calc b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc.bad{background:var(--stop-soft)}.calc.good{background:var(--good-soft)}
+.info{display:grid;gap:8px}
+.tipc{padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.tipc .h{font-weight:700;font-size:14.5px;line-height:1.4}
+.tipc .d{font-size:13.5px;color:var(--mute);margin-top:3px;line-height:1.5}
+.tp{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.tp.r{background:var(--stop-soft);color:var(--stop)}.tp.t{background:var(--primary-soft);color:var(--primary)}.tp.s{background:var(--good-soft);color:var(--good)}
+
+/* 지원 제도 */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.fch{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 13px;font-size:13px;font-weight:700;color:var(--mute);transition:all .2s}
+.fch[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.sp{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;padding:13px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.sp .nm{font-weight:700;font-size:15px;line-height:1.38}
+.sp .d{font-size:13.5px;color:var(--mute);margin-top:3px;line-height:1.5}
+.sp .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.pill{font-size:11.5px;font-weight:800;border-radius:6px;padding:2px 7px;background:var(--surface2);color:var(--mute);border:1px solid var(--line)}
+.pill.org{background:var(--primary-soft);color:var(--primary);border-color:transparent}
+.pill.amt{background:var(--good-soft);color:var(--good);border-color:transparent}
+.mark{border:1px solid var(--line);background:var(--surface);border-radius:10px;font-size:12.5px;font-weight:800;color:var(--mute);padding:11px 12px;white-space:nowrap;transition:all .2s}
+.mark[aria-pressed="true"]{background:var(--good);border-color:var(--good);color:var(--on-good)}
+.note{font-size:12.5px;color:var(--mute);margin-top:14px;line-height:1.55}
+
+/* 건물 */
+.verd{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.vd{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.vd.g{background:var(--good-soft);border-color:transparent}.vd.w{background:var(--warn-soft);border-color:transparent}.vd.b{background:var(--stop-soft);border-color:transparent}
+.vd b{display:block;font-size:14.5px}.vd p{font-size:13.5px;margin-top:3px;line-height:1.5}
+.kv{display:grid;gap:0}
+.kv div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.kv div:first-child{border-top:0}
+.kv dt{font-weight:800;color:var(--primary)}
+.calls{display:grid;gap:8px}
+.call{padding:12px 14px}
+.call b{font-size:14.5px}
+.call p{font-size:13.5px;color:var(--mute);margin-top:3px;line-height:1.5}
+
+/* 디데이와 일정 */
+.dd3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ddc{padding:12px 8px;text-align:center;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);width:100%;transition:transform .15s}
+.ddc:active{transform:scale(.97)}
+.ddc .k{font-size:12.5px;font-weight:800;color:var(--mute)}
+.ddc .n{font-family:var(--display);font-size:25px;font-weight:700;letter-spacing:-.8px;color:var(--primary);font-variant-numeric:tabular-nums;line-height:1.15;margin-top:2px}
+.ddc .w{font-size:12px;color:var(--mute);margin-top:3px;line-height:1.35}
+.ddc.near{border-color:var(--accent);background:var(--accent-soft)}.ddc.near .n{color:var(--accent)}
+.ddc.past .n{color:var(--good)}
+.due{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--mute);margin-top:4px;font-variant-numeric:tabular-nums}
+.due::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+.due.soon{color:var(--accent)}.due.over{color:var(--stop)}
+.it.done .due{display:none}
+.todo{display:grid;gap:8px;margin-top:8px}
+.td{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 14px;text-align:left;width:100%;border-radius:14px;background:var(--surface);border:1px solid var(--line);transition:transform .15s}
+.td:active{transform:scale(.985)}
+.td.first{border-color:var(--accent);background:var(--accent-soft)}
+.td .t{font-weight:700;font-size:15px;line-height:1.38}
+.td .s{font-size:12px;font-weight:700;color:var(--mute)}
+.td .go{font-size:12.5px;font-weight:800;color:var(--accent);white-space:nowrap}
+.hol{padding:12px 14px;border-radius:14px;background:var(--warn-soft);border:1px dashed var(--warn);color:var(--ink)}
+.hol b{font-size:14.5px}.hol p{font-size:13.5px;margin-top:3px;line-height:1.5}
+
+.nol{padding:4px 14px}
+.nol div{display:grid;grid-template-columns:1fr;gap:2px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+.nol div:first-child{border-top:0}.nol b{font-size:14px}.nol span{color:var(--mute)}
+/* 시계 */
+.clk{margin-top:12px;padding:16px 16px 14px;text-align:center}
+.clk .k{font-size:13px;font-weight:700;color:var(--mute)}
+.clk .d{font-family:var(--display);font-size:40px;font-weight:700;letter-spacing:-1px;line-height:1.15;color:var(--accent);font-variant-numeric:tabular-nums}
+.clk .bx{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.clk .bx span{background:var(--surface2);border-radius:12px;padding:8px 0 7px;font-size:12px;font-weight:700;color:var(--mute)}
+.clk .bx b{display:block;font-family:var(--display);font-size:22px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.clk .s{font-size:13.5px;color:var(--mute);margin-top:10px;line-height:1.5}
+.dd3.two{grid-template-columns:1fr 1fr}
+/* 일정 레일 */
+.ph{position:relative;margin:14px 0 0;padding-left:22px}
+.ph::before{content:"";position:absolute;left:7px;top:26px;bottom:-14px;width:2px;background:var(--line)}
+.ph:last-of-type::before{display:none}
+.ph>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:6px 0;font-weight:800;font-size:15.5px;position:relative;border-radius:8px}
+.ph>summary::-webkit-details-marker{display:none}
+.ph>summary .dot{position:absolute;left:-22px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:3px solid var(--line);background:var(--bg)}
+.ph.now>summary .dot{border-color:var(--gold);box-shadow:0 0 0 4px var(--accent-soft)}
+.ph.fin>summary .dot{border-color:var(--good);background:var(--good)}
+.ph>summary .nowb{font-size:11px;font-weight:800;color:var(--on-gold);background:var(--gold);border-radius:6px;padding:1px 7px}
+.ph>summary .pc2{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--mute);font-variant-numeric:tabular-nums}
+.ph>summary svg{width:14px;height:14px;stroke:var(--mute);fill:none;stroke-width:2.6;stroke-linecap:round;transition:transform .25s;flex:none}
+.ph[open]>summary svg{transform:rotate(180deg)}
+.ph .pe{font-size:12.5px;font-weight:700;color:var(--mute)}
+.pday{font-size:12.5px;font-weight:800;color:var(--mute);margin:10px 2px 5px;font-variant-numeric:tabular-nums}
+.pday.soon{color:var(--accent)}.pday.over{color:var(--stop)}
+.pg{display:grid;gap:6px}
+.hide-done .pg.alldone{display:none}
+.it.pr{grid-template-columns:auto 1fr auto;align-items:center;padding:8px 6px 8px 12px;gap:10px;border-radius:12px;scroll-margin-top:110px}
+.it.pr .ck{width:26px;height:26px;border-radius:8px;margin:0}
+.it.pr .ck svg{width:15px;height:15px}
+.it.pr .tt{font-size:14.5px;font-weight:700}
+.gt{width:44px;height:44px;border:0;background:transparent;border-radius:10px;display:grid;place-items:center;flex:none}
+.gt svg{width:15px;height:15px;stroke:var(--mute);fill:none;stroke-width:2.6;stroke-linecap:round}
+/* 예산과 메모 */
+.bgt{padding:6px 14px 14px}
+.bgt .fields{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.memo textarea{min-height:190px}
+.tip2{padding:14px 16px;font-size:13.5px;line-height:1.6;color:var(--mute)}
+.tip2 b{color:var(--ink)}
+.tip2 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.src{padding:6px 14px 10px}
+.src a{display:block;padding:8px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.src a:first-child{border-top:0}
+details.fold2{margin-top:22px}
+details.fold2>summary{cursor:pointer;font-size:14px;font-weight:800;color:var(--mute);padding:6px 2px}
+.sig{font-family:var(--display);color:var(--mute);font-size:13px;text-align:center;margin-top:18px;letter-spacing:2px}
+/* 기한 지남 알림 */
+.alert{margin-top:12px;padding:14px 16px;border-color:var(--stop);background:var(--stop-soft)}
+.alert .ah{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15.5px;color:var(--stop)}
+.alert .ah svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;flex:none}
+.alert p{font-size:13.5px;color:var(--ink);margin-top:4px;line-height:1.5}
+.alert .todo{margin-top:10px}
+.alert .td{border-color:transparent}
+.chip .od{background:var(--stop);color:var(--on-stop)}
+.chip.on .od{background:var(--stop);color:var(--on-stop)}
+.odt{color:var(--stop);font-weight:800}
+/* 떠 있는 것 */
+.fab{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,0);z-index:15;display:flex;align-items:center;gap:8px;background:var(--primary);color:var(--on-primary);border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:14px;box-shadow:0 10px 28px rgba(40,30,20,.30);transition:transform .25s cubic-bezier(.3,1.4,.5,1),opacity .2s;max-width:calc(100% - 32px)}
+.fab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fab.off{transform:translate(-50%,90px);opacity:0;pointer-events:none}
+.fab:active{transform:translate(-50%,0) scale(.96)}
+.toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:700;border-radius:12px;padding:10px 16px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:40;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ov{position:fixed;inset:0;background:rgba(10,18,28,.5);z-index:30;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:var(--surface);border-radius:20px 20px 0 0;width:100%;max-width:560px;padding:18px 18px calc(26px + env(safe-area-inset-bottom));max-height:88%;overflow:auto;animation:up .3s cubic-bezier(.2,.9,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:620px){.ov{align-items:center}.sheet{border-radius:20px}}
+.sheet h3{font-size:18px;font-weight:800;letter-spacing:-.3px}
+.sheet p{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.55}
+.sheet .acts{display:grid;gap:8px;margin-top:14px}
+.sheet textarea{width:100%;min-height:84px;border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:10px;font-size:13px;margin-top:10px;font-family:ui-monospace,Menlo,monospace}
+canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+/* 검수 반영 */
+[hidden]{display:none!important}
+.skip{position:absolute;left:8px;top:-70px;z-index:60;background:var(--primary);color:var(--on-primary);border:0;border-radius:10px;padding:10px 14px;font-weight:800}
+.skip:focus{top:8px}
+.nosave{background:var(--stop-soft);border:1px solid var(--stop);border-radius:12px;padding:8px 10px 8px 12px;margin-top:8px;font-size:13px;font-weight:700;line-height:1.4;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.nosave button{flex:none;border:0;border-radius:10px;background:var(--stop);color:var(--on-stop);font-weight:800;font-size:12.5px;padding:9px 11px}
+.save.bad{border-color:var(--stop);color:var(--stop)}.save.bad i{background:var(--stop)}
+.who{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:6px;font-size:12.5px;font-weight:700;color:var(--mute)}
+.tel{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13.5px;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tel svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;flex:none}
+.acts2{display:flex;gap:6px 16px;align-items:center;flex-wrap:wrap}
+.copyb{border:1px solid var(--edge);background:var(--surface);border-radius:999px;font-size:12.5px;font-weight:800;color:var(--ink);padding:8px 13px;margin-top:6px}
+.gate{margin-top:12px;padding:14px 16px;border-color:var(--stop);background:var(--stop-soft)}
+.gate b{display:block;font-size:16.5px;font-weight:800;color:var(--stop);letter-spacing:-.2px}
+.gate.ok{border-color:var(--good);background:var(--good-soft)}.gate.ok b{color:var(--good)}
+.gate p{font-size:13.5px;margin-top:4px;line-height:1.5}.gate .btn{margin-top:10px}
+.tri{display:grid;gap:6px;margin-top:12px}
+.trb{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:14.5px;font-weight:700;line-height:1.35;width:100%}
+.trb small{font-size:12px;color:var(--mute);font-weight:700}
+.trb i{width:24px;height:24px;border-radius:7px;border:2px solid var(--primary);display:block}
+.trb[aria-pressed="true"]{background:var(--good-soft);border-color:var(--good)}
+.trb[aria-pressed="true"] i{background:var(--good);border-color:var(--good)}
+.nextst{margin-top:22px;display:grid}
+.pday.fin{color:var(--good)}
+.ph.past:not(.showdone) .it.done,.ph.past:not(.showdone) .pday.fin,.ph.past:not(.showdone) .pg.alldone{display:none}
+.hide-done .it.done.leaving,.ph.past:not(.showdone) .it.done.leaving{display:grid}
+.it.done .hint{display:none}
+.fab svg{transition:transform .2s}.fab.up svg{transform:rotate(180deg)}
+.toast.act{display:flex;align-items:center;gap:12px;text-align:left}
+.toast.act.on{pointer-events:auto}
+.toast button{border:0;background:transparent;color:inherit;font-weight:800;font-size:13.5px;padding:6px 2px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+body.sheet-on{overflow:hidden}
+body.sheet-on .toast{bottom:auto;top:14px}
+details.fold2.tips{margin-top:26px}
+details.fold2.tips>summary{font-size:15px;color:var(--ink);padding:10px 2px}
+details.fold2.tips .info{margin-top:6px}
+@media(max-height:480px){.top{position:static}}
+@media(max-width:430px){.hero{gap:14px;padding:16px}.ring{width:100px;height:100px}.ring .num b{font-size:26px}h1{font-size:21px}.dates{grid-template-columns:1fr}.brand{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ---- 검수 반영 ---- */
+main.wrap{padding:16px 16px calc(110px + env(safe-area-inset-bottom))}
+.ck{position:relative}.ck::after{content:"";position:absolute;inset:-8px}
+.more,.lnk,.tel,.save,.chip,.fch{min-height:44px}.copyb{min-height:40px}
+.tog i{background:var(--edge)}
+.ph>summary .nowb{background:var(--accent);color:var(--surface)}
+@media (prefers-color-scheme: light){.pill.amt{color:#256A48}}
+.alert{border-color:var(--warn);background:var(--warn-soft)}.alert .ah{color:var(--warn)}
+.due.over,.pday.over,.odt{color:var(--warn)}.must .due.over{color:var(--stop)}
+.chip .od,.chip.on .od{background:var(--warn);color:var(--surface)}
+.it.done:not(.open) .who,.it.done:not(.open) .fields,.it.done:not(.open) .calc,.it.done:not(.open) .acts2,.it.done:not(.open) .fold{display:none}
+.it.done .badge{display:none}.it.done.open .hint{display:block}
+@supports selector(:has(a)){.it.done:not(.open) .fields{display:grid;opacity:.75}.it.done:not(.open) .fld:has(input:placeholder-shown),.it.done:not(.open) .fld:has(textarea:placeholder-shown),.it.done:not(.open) .fld:has(input[type=date]){display:none}}
+.dayc .dn{font-size:13.5px;color:var(--mute);margin:0 0 10px;line-height:1.5}.nx2{margin-top:4px;display:grid;gap:6px}.nx2 .s{font-size:13px;font-weight:700;color:var(--mute)}.nx2 .t{font-size:17px;font-weight:800;line-height:1.35;margin-bottom:4px}
+@media(min-width:700px){.chips{flex-wrap:wrap;overflow:visible}}
+.bar.full span{background:var(--good)}.ring.full .fg{stroke:var(--good)}
+body[data-v="home"] .allbar{display:none}body[data-v="home"] .chips{padding-top:10px}
+.nosave.inapp{background:var(--warn-soft);border-color:var(--warn)}.nosave.inapp button{background:var(--warn);color:var(--surface)}
+.nosave small{display:block;font-weight:600;color:var(--mute);margin-top:2px}
+.slim{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--stop);background:var(--stop-soft);font-size:13.5px;font-weight:800;color:var(--ink);min-height:46px;line-height:1.35}
+.slim span{flex:1;min-width:0}.slim em{font-style:normal;color:var(--accent);white-space:nowrap;font-size:12.5px}
+.slim.ok{border-color:var(--good);background:var(--good-soft)}.slim.wn{border-color:var(--warn);background:var(--warn-soft)}
+.nowc{margin-top:12px;padding:16px;border-color:var(--accent);background:var(--accent-soft)}
+.nowc .s{font-size:12px;font-weight:800;color:var(--mute)}
+.nowc .t{font-weight:800;font-size:18px;line-height:1.35;letter-spacing:-.3px;margin-top:2px}
+.nowc .btn{display:block;width:100%;margin-top:12px;padding:14px;font-size:15.5px}
+.nowc .nx{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.5}
+.dayc{margin-top:12px;padding:14px}.dayc h2{margin:0 0 8px}.dayc .pg{display:grid;gap:6px}
+.terms{white-space:pre-wrap;font-size:16.5px;line-height:1.65;color:var(--ink);background:var(--surface2);border-radius:12px;padding:14px;margin-top:10px;max-height:52vh;overflow:auto;-webkit-user-select:text;user-select:text}
+.hide-done h2:has(+ .list:not(:has(.it:not(.done)))){display:none}
+.emptyok{display:none;margin-top:12px}.hide-done .emptyok.on{display:block}
+.toast button{min-height:36px}
+</style>
+</head>
+<body>
+<button class="skip" id="skip">본문으로 건너뛰기</button>
+<header class="head"><div class="wrap">
+  <div class="row">
+    <div class="brand">갈비찜 창업 체크리스트</div>
+    <button class="save" id="save" aria-label="지금 저장"><i></i><span id="saveT" role="status" aria-live="polite">자동 저장</span></button>
+    <button class="icon" id="menuB" aria-label="백업과 공유 메뉴"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+  </div>
+</div></header>
+<div class="top"><div class="wrap">
+  <div class="nosave" id="nosave" role="alert" hidden><span>이 브라우저에서는 저장이 안 돼요. 닫기 전에 백업 코드를 복사해 두세요.</span><button data-act="copy">지금 백업</button></div>
+  <div class="nosave inapp" id="inapp" hidden><span>앱 안에서 열렸어요. 여기서 한 체크는 사파리·크롬에서 안 보여요.<small>안 열리면 화면 아래 공유 버튼에서 다른 브라우저로 열기를 누르세요.</small></span><button data-act="openout">기본 브라우저로 열기</button></div>
+  <div class="allbar"><span class="lab">오픈까지</span><div class="bar" role="progressbar" aria-label="오픈일까지 진행률" aria-valuemin="0" aria-valuemax="100" id="allBar"><span></span></div><span class="pct" id="allPct">0%</span></div>
+  <nav class="chips" id="chips" aria-label="단계"></nav>
+</div></div>
+<main class="wrap" id="main" tabindex="-1" style="outline:0"></main>
+<button class="fab off" id="fab" aria-label="다음 할 일로 이동"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span id="fabT">다음 할 일</span></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="ov" id="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" id="sheet"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs></svg>
+<script id="data" type="application/json">{"meta":{"title":"갈비찜 창업 체크리스트","basis":"2026. 12. 7.","note":"법령과 지원 사업은 2026년 12월 7일 기준으로 정리했습니다. 2027년 공고는 대부분 12월 말에서 1월 사이에 나오니 신청 전에 공고를 다시 확인하세요. 일반 정보이며 법률·세무 자문이 아닙니다. 인허가는 구청과 소방서의 답이 최종입니다.","pub":1},"budget":{"lead":"들어가는 돈을 한곳에 적어 두면 합계가 보인다. 생각나는 것은 메모장에 적는다. 모두 자동으로 저장된다.","rows":[{"id":"deposit","label":"보증금","unit":"만원","ph":""},{"id":"bg_fee","label":"중개보수","unit":"만원","ph":""},{"id":"bg_build","label":"인테리어 공사","unit":"만원","ph":""},{"id":"bg_kitchen","label":"주방 집기","unit":"만원","ph":""},{"id":"bg_sign","label":"간판","unit":"만원","ph":""},{"id":"bg_hvac","label":"냉난방기","unit":"만원","ph":""},{"id":"bg_pos","label":"포스·통신·CCTV","unit":"만원","ph":""},{"id":"bg_first","label":"초도 식재료·비품","unit":"만원","ph":""},{"id":"bg_permit","label":"인허가·보험·교육","unit":"만원","ph":""},{"id":"bg_run","label":"운영 자금 (3~6개월 고정비)","unit":"만원","ph":""}]},"sources":[["상가건물 임대차보호법","https://www.law.go.kr/법령/상가건물임대차보호법"],["가맹사업거래의 공정화에 관한 법률","https://www.law.go.kr/법령/가맹사업거래의공정화에관한법률"],["식품위생법 시행령","https://www.law.go.kr/법령/식품위생법시행령"],["특허료 등의 징수규칙 (상표 출원료)","https://www.law.go.kr/법령/특허료등의징수규칙"],["송파구 중소기업육성기금 안내","https://www.songpa.go.kr/www/contents.do?key=2802"],["송파구 경영지도사 상담","https://www.songpa.go.kr/www/contents.do?key=2805"],["송파구 모범업소·식품안심업소","https://www.songpa.go.kr/ehealth/contents.do?key=4631"],["서울시 소상공인 지원 종합","https://news.seoul.go.kr/economy/small-business-supports"],["서울시 중소기업육성자금 (창업기업자금 등)","https://mediahub.seoul.go.kr/archives/2016675"],["서울배달플러스 땡겨요","https://news.seoul.go.kr/economy/seoul-delivery-plus"],["두루누리 사회보험료 지원","https://insurancesupport.or.kr/durunuri/intro.php"],["소상공인 고효율기기 지원 (정책브리핑)","https://m.korea.kr/news/policyNewsView.do?newsId=148959268"],["국세청 창업중소기업 세액감면 안내","https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239082"],["의제매입세액공제 연장 (농식품부)","https://www.mafra.go.kr/bbs/home/792/578680/artclView.do"],["카드 수수료 우대 환급 (금융위)","https://www.fsc.go.kr/no010101/86274"],["노란우산 소득공제 (정책브리핑)","https://www.korea.kr/news/policyNewsView.do?newsId=148969424"],["미소금융 창업자금 (서민금융진흥원)","https://www.kinfa.or.kr/financialProduct/bizFund.do"],["서울 소상공인 IP창출 종합패키지 (지역지식재산센터)","https://www.ripc.org/pms"],["한국공정거래조정원","https://www.kofair.or.kr"],["재난배상책임보험 안내 (행정안전부)","https://www.mois.go.kr/frt/sub/a06/b11/disasterGuarantee_4/screen.do"],["다중이용업소 기준 (찾기 쉬운 생활법령)","https://www.easylaw.go.kr/CSA/template/hwp/csm/840/3-1-1-14/parsed/content.view.html"],["근린생활시설 용도변경 해석 (법제처 21-0040)","https://www.law.go.kr/LSW/expcInfoP.do?expcSeq=322345"],["가격표시 위반 처분 강화 (식약처)","https://www.mfds.go.kr/brd/m_99/view.do?seq=50313"],["2027년 최저임금 (고용노동부)","https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19659"],["안심통장 (서울시)","https://mediahub.seoul.go.kr/archives/2019261"],["부가가치세법","https://www.law.go.kr/법령/부가가치세법"],["송파구 식품접객업 영업신고 안내","https://www.songpa.go.kr/ehealth/contents.do?key=4616"],["송파구 식품안심업소 안내","https://www.songpa.go.kr/ehealth/contents.do?key=4637"],["카드단말기 설치 절차 (토스플레이스)","https://tossplace.com/story/card_terminal_process"],["2026년 세법 개정 보도 (노컷뉴스)","https://www.nocutnews.co.kr/news/6616743"],["프랜차이즈 오픈 전 체크리스트 (토스플레이스)","https://tossplace.com/story/franchise_checklist"],["Opening restaurant checklist (Resy)","https://resy.com/join/resources/opening-restaurant-checklist/"],["음식점 가격표시제 (서울시 식품안전정보)","https://fsi.seoul.go.kr/front/M0000066/content/view.do"],["원산지 증빙 보관 (찾기 쉬운 생활법령)","https://www.easylaw.go.kr/CSA/template/hwp/csm/840/2-2-1-14/parsed/content.view.html"],["K급 소화기 (서울시 소방재난본부)","https://news.seoul.go.kr/safe/?p=506812"]],"defaults":{"deposit":"5000","rent":"400","mortgage":"","d_contract":"2026-12-11","d_balance":"2027-01-18","d_open":"2027-02-10","days":"26"},"holidays":["2026-12-25","2027-01-01","2027-02-06","2027-02-07","2027-02-08","2027-02-09","2027-03-01"],"anchors":[{"k":"c","f":"d_contract","name":"계약일","sub":"오전 11시","time":"11:00"},{"k":"b","f":"d_balance","name":"잔금일","sub":"공사 시작"},{"k":"o","f":"d_open","name":"오픈일","sub":"설 연휴 다음 날"}],"notes":[{"a":"b","o":0,"t":"공사 시작","d":"잔금일에 바로 시작하도록 업체·도면·자재를 12월 안에 끝낸다."},{"date":"2027-02-06","t":"설 연휴 2월 6일 ~ 9일","d":"구청·보건소·세무서·은행 창구·도매시장·공사 업체가 쉰다. 서류와 식자재는 2월 5일 금요일까지 끝낸다."}],"home":{"cond":[{"id":"deposit","label":"보증금","unit":"만원","ph":""},{"id":"rent","label":"월세","unit":"만원","ph":""}],"dates":[{"id":"d_contract","label":"계약일","type":"date"},{"id":"d_balance","label":"잔금일","type":"date"},{"id":"d_open","label":"오픈일","type":"date"}]},"stages":[{"hash":"before","name":"계약 전","short":"계약 전","sub":"서류, 전화 확인, 자리","lead":"도장 찍기 전에 끝낸다. 빨간 줄은 답이 안 나오면 계약을 멈추는 항목이다.","groups":[{"title":"전화로 확정","note":"담당자 이름과 날짜를 적는다","items":[{"id":"a1","must":1,"who":"송파구 보건위생과 02-2147-3432","t":"구청에 영업신고가 수리되는지 전화","h":"건축물대장 첫 장(표제부)에 위반건축물 표시가 있다. 주소와 1층이라고 말하고 답을 받는다.","d":"이렇게 묻는다: \"(주소) 1층입니다. 건축물대장 표제부에 위반건축물 표시가 있는데 일반음식점 영업신고가 수리되나요? 정화조 용량은 음식점 123㎡ 기준으로 충분한가요?\" 같은 주소에 영업소 폐쇄명령 이력이 있는지도 함께 묻는다. 대장 용도가 소매점인데 표시를 바꾸지 않아도 수리되는지도 묻는다. 법으로는 바꿀 필요가 없다. 구청이 요구하면 소유자가 신청한다.","fields":[{"id":"m_a1","label":"들은 답","type":"text","ph":"날짜, 담당자, 답"}],"due":{"a":"c","o":-3,"biz":true}},{"id":"a2","who":"송파구청 02-2147-2000","t":"건축과와 하수 담당에 남은 위반과 부담금을 확인","h":"대장에 남은 위반이 무엇인지, 우리 호실에 걸린 시정명령이 없는지 묻는다.","d":"하수도 원인자부담금도 묻는다. 음식점으로 바뀌어 하루 오수가 10㎥ 이상 늘 때 내는 돈이다. 누가 낼지는 특약에 적는다.","due":{"a":"c","o":-3,"biz":true}},{"id":"a4","must":1,"who":"송파소방서 예방과","t":"1층 출입구가 바깥 지면과 바로 이어지는지 소방서에 확인","h":"1층 100㎡ 이상 음식점도 주 출입구가 건물 밖 지면과 바로 이어지면 다중이용업에서 빠진다. 건물 복도나 현관을 거쳐 들어가면 대상이다.","d":"도면과 출입구 사진을 들고 묻는다. 대상이면 비상구, 소방 완비증명(소방 시설을 갖췄다는 증명), 화재배상책임보험이 영업신고 전에 필요하다. 착공 전에 소방서에 설치신고도 한다. 공사비와 기간이 늘어나니 오픈일을 다시 본다.","due":{"a":"c","o":-3,"biz":true}}]},{"title":"서류","items":[{"id":"a7","t":"근저당과 보증금이 시세의 70% 안쪽인지 계산","h":"상가는 공적 보증보험이 없다. 내 앞에 걸린 돈이 얼마인지 숫자로 본다.","fields":[{"id":"mortgage","label":"근저당 채권최고액","unit":"만원","ph":""},{"id":"prior","label":"앞선 임차인 보증금","unit":"만원","ph":""},{"id":"value","label":"건물 시세","unit":"만원","ph":""}],"calc":"safe","due":{"a":"c","o":-2,"biz":true}},{"id":"a8","who":"임대인","t":"납세증명서와 임대차 현황서를 계약 자리에 가져오도록 요청","h":"국세·지방세 체납과 다른 임차인의 보증금을 본다. 떼는 데 며칠 걸리니 미리 말한다. 거부하면 멈춤 신호다.","d":"상가건물 임대차 현황서는 세무서에서 떼고, 계약 전에는 임대인 동의 서명이 필요하다.","due":{"a":"c","o":-3,"biz":true}},{"id":"a5","must":1,"who":"인터넷등기소","t":"등기부를 계약 당일 아침에 직접 다시 뗀다","h":"건물과 토지 둘 다. 열람은 1,100원이다. 근저당이 늘었거나 압류가 생겼으면 멈춘다.","d":"'신청사건 처리 중' 표시도 본다. 접수만 된 근저당은 등기부에 아직 없어도 순위가 앞선다.","due":{"a":"c","o":0,"biz":false}},{"id":"a6","must":1,"t":"등기부 소유자와 임대인 신분증이 같은지 대조","h":"신분증 진위는 ARS 1382. 대리인이면 위임장, 인감증명서, 본인 통화가 모두 필요하다.","d":"임대인 본인의 뜻을 직접 확인한다. 후견등기사항 부존재증명서를 부탁하면 더 안전하다. 임대인이 인터넷으로 무료 발급한다. 계약서에 후견 심판이 없다는 확인 문구를 넣고, 비상시 연락할 가족 한 명의 연락처를 받는다.","due":{"a":"c","o":0,"biz":false}}]},{"title":"자리와 숫자","items":[{"id":"a10","t":"손익분기 매출을 계산해 월세를 감당할 수 있는지 본다","h":"직원 4명 기준으로 월 4,000만원을 팔아야 본전이다. 대표 급여 400만원까지 벌려면 4,800만원이다.","fields":[{"id":"fixed","label":"월 고정비 합계","unit":"만원","ph":"월세+관리비+인건비"},{"id":"varrate","label":"변동비율","unit":"%","ph":"식재료+수수료"},{"id":"perperson","label":"객단가","unit":"원","ph":""},{"id":"days","label":"월 영업일","unit":"일","ph":""}],"calc":"bep","due":{"a":"c","o":-2,"biz":true}},{"id":"a12","t":"설비를 눈으로 점검하고 사진을 남긴다","h":"가스 인입, 분전함, 배기 덕트 길, 배수 속도, 천장 물얼룩.","d":"수전 여러 개를 동시에 틀어 수압과 배수를 본다. 배기 덕트를 옥상이나 외벽으로 뺄 길이 있는지, 위층·옆집과 냄새 문제가 없는지 본다. 하자는 그 자리에서 찍어 임대인과 중개사에게 문자로 보낸다.","due":{"a":"c","o":-2,"biz":true}},{"id":"a13","t":"권리금 없이 내놓는 이유를 주변 상인에게 묻는다","h":"매출 부진, 임대인과의 다툼, 월세 연체, 행정처분 가운데 무엇인지.","due":{"a":"c","o":-1,"biz":true}}]},{"title":"계약 전날","items":[{"id":"a14","must":1,"t":"특약 문구를 전날 중개사에게 보내 임대인 답을 받는다","h":"당일에 처음 꺼내면 계약이 깨지기 쉽다. 문구는 계약 단계에 있다.","d":"계약금 이체 한도, 신분증, 도장도 이날 챙긴다. 은행 앱의 1일 이체 한도를 미리 본다.","due":{"a":"c","o":-1,"biz":true}}]}],"info":[{"k":"r","t":"멈춤 신호","d":"세금 증명이나 선순위 정보 제공 거부, 소유자가 아닌 명의의 계좌, 해제 특약 거부, \"다들 장사한다\"는 말, 계약을 서두르게 하는 압박. 하나라도 있으면 도장을 찍지 않는다."},{"k":"s","t":"보증금을 낮추고 월세로 돌리자고 제안한다","d":"보증금은 근저당 뒤 순위다. 법정 전환율 상한(연 12%와 한국은행 기준금리의 4.5배 중 낮은 쪽)을 참고하면 1,000만원에 월 10만원 이내다."},{"k":"t","t":"점심과 저녁에 점포 앞 유동인구를 직접 센다","d":"10분 세고 6을 곱한다. 평일과 주말을 모두 본다."},{"k":"s","t":"월세 인하 근거를 한 장으로 만든다","d":"주변 공실, 상권분석서비스의 환산임대료, 손익 계산을 묶어 인하나 첫해 단계 임대료를 요청한다."},{"k":"t","t":"상권은 데이터로 한 번 더 본다","d":"서울시 상권분석서비스(golmok.seoul.go.kr)와 소상공인365에서 업종별 매출, 폐업률, 유동인구를 본다. 추정치라 현장 확인이 기준이다."},{"k":"t","t":"얼마를 팔아야 본전인가","d":"가정: 월세 400만원, 관리비 30만원, 직원 4명과 주말 알바 1,450만원, 공과금·통신·보험 250만원. 고정비는 월 2,130만원이다. 식재료 42%와 수수료·소모품 5%를 빼면 매출의 53%가 남는다. 본전은 월 4,000만원, 26일 영업이면 하루 155만원이다. 객단가 22,000원이면 하루 70명이다. 대표 급여 400만원까지 벌려면 월 4,800만원이다. 한식 고깃집 평균은 식재료 42%, 직원 인건비 14%, 임차료 6%다. 내 숫자는 위 계산 칸에 넣어 본다."},{"k":"t","t":"처음에 드는 돈은 견적으로 확정한다","d":"업계에서 흔히 말하는 범위다. 공식 통계가 아니다. 공사 6,700만원~1억 400만원, 주방 설비와 덕트 3,000만~5,000만원, 냉난방·간판·가구·포스·증설·초도 물품 3,500만~7,000만원. 여기에 보증금과 서너 달 운영 자금을 더한다."},{"k":"r","t":"함께 창업하면 동업계약서부터 쓴다","d":"임차인, 사업자등록, 상표 출원인의 이름을 맞춘다. 지분, 급여, 나갈 때 정산, 상표가 누구 것인지 적는다. 상표를 공동 명의로 내면 한 사람이 반대할 때 넘기거나 빌려줄 수 없다."},{"k":"s","t":"전 임차인 전기 고지서로 계약전력을 확인한다","d":"증설이 필요하면 비용과 기간이 든다. 한전 123에 묻는다."}]},{"hash":"contract","name":"계약과 잔금","short":"계약","sub":"특약, 송금, 사업자등록","lead":"말로 한 약속은 남지 않는다. 합의한 것은 전부 계약서에 적고, 돈은 소유자 계좌로만 보낸다.","groups":[{"title":"계약서","note":"계약일에","items":[{"id":"b1","must":1,"t":"주소·층·면적·보증금·월세·기간이 서류와 같은지 대조","h":"등기부와 대장의 면적이 다르다. 대장 기준이라고 적는다.","due":{"a":"c","o":0,"biz":false}},{"id":"b10","must":1,"t":"새 임대차계약으로 쓰고 '신규 임대차'라고 적는다","h":"승계로 보이면 갱신 10년이 전 임차인 계약일부터 계산될 수 있다.","due":{"a":"c","o":0,"biz":false}},{"id":"b2","must":1,"t":"특약: 영업신고가 안 나오면 계약 해제, 받은 돈 전액 반환","h":"기한과 돌려받는 날짜를 숫자로 적는다. 잔금 전에 구청이 안 된다고 하면 그때 바로 해제할 수 있게 한다.","d":"문구: \"건물의 용도·위반건축물·정화조 용량·소방 등 임차인의 책임 없는 사유로 2027. 2. 26.까지 일반음식점 영업신고가 수리되지 않거나, 잔금일 전에 관할 관청이 수리할 수 없다는 의견을 밝힌 때에는 임차인은 문자 통지로 계약을 해제할 수 있다. 임대인은 통지일부터 7일 안에 받은 돈 전액을 반환하고, 임차인은 원상복구 없이 현 상태로 돌려준다.\" 공사비 배상은 한도를 정해 넣을 수 있으면 넣는다. 전액 배상을 요구하면 계약이 깨지기 쉽다.","due":{"a":"c","o":0,"biz":false}},{"id":"b3","must":1,"t":"특약: 잔금일 다음 날까지 근저당 등 추가 설정 금지","h":"내 권리는 잔금 다음 날 0시에 생긴다. 그 사이 담보가 늘면 내 순위가 밀린다.","d":"문구: \"임대인은 계약일부터 2027. 1. 19.까지 목적물과 그 대지에 근저당권 등 권리를 새로 설정하지 않고 기존 근저당권의 채권최고액을 늘리지 않는다. 잔금 직전 등기부에 변동이 있으면 임차인은 잔금 지급을 미룰 수 있고 이는 이행지체가 아니다. 위반하면 임차인은 계약을 해제할 수 있고 임대인은 받은 돈 전액과 손해를 배상한다. 잔금 전에 임대인의 세금 체납이 확인된 때에도 같다.\"","due":{"a":"c","o":0,"biz":false}},{"id":"b4","must":1,"t":"특약: 1월 18일에 비운 상태로 인도, 그날부터 공사, 잔금 전 출입 허용","h":"전 임차인이 하루 늦게 나가면 공사가 하루 밀린다. 늦어질 때 하루에 얼마를 무는지 적는다.","d":"문구 예: \"임대인은 2027. 1. 18. 잔금을 받는 즉시 목적물을 집기와 폐기물이 없는 비운 상태로 인도하고 열쇠를 넘긴다. 임차인은 그날부터 공사를 시작한다. 인도가 늦어지면 임대인은 늦어진 하루마다 ○○만원을 지급하고 월세 발생일을 그만큼 늦춘다. 임대인은 잔금일 전에도 실측, 견적, 석면조사를 위한 출입을 허용한다.\" \"협조한다\"로만 쓰면 강제할 수 없다.","due":{"a":"c","o":0,"biz":false}},{"id":"b5","t":"특약: 월세 면제 기간, 간판·덕트·전기·가스 증설 동의와 비용","h":"공사 기간 월세 면제와 첫 월세 발생일을 날짜로 적는다. 간판 허가와 증설 신청에는 소유자 동의가 필요하다. 동의 서류는 요청한 날부터 3일 안에 받는다고 적는다.","d":"잔금 전에도 증설을 신청할 수 있게 한다. 월세와 관리비의 부가세 별도 여부, 세금계산서 발행, 하수도 원인자부담금과 증설비를 누가 내는지도 적는다. 실외기 자리도 정한다.","due":{"a":"c","o":0,"biz":false}},{"id":"b7","t":"특약: 원상복구는 내가 설치한 것만, 기존 위반건축물 책임은 임대인","h":"기준은 인도일 사진이다. 주차장 관련 시정명령과 이행강제금은 임대인 책임으로 적는다.","d":"임대인이 동의한 전기·가스 증설과 덕트는 나갈 때 철거하지 않아도 된다고 적는다. 전 임차인에게 넘겨받은 시설을 누가 철거하는지도 정한다. 누수·균열·정화조·공용 설비는 임대인이 수선한다고 적는다.","due":{"a":"c","o":0,"biz":false}},{"id":"b11","t":"양도양수 계약서에 '권리금 없음', 넘겨받는 시설 목록, 비워 주는 날","h":"사진을 붙인다. 정수기·포스·CCTV 같은 렌탈 물품은 빼거나 승계 조건을 적는다.","due":{"a":"c","o":0,"biz":false}},{"id":"b12","must":1,"t":"계약금은 등기부 소유자 명의 계좌로만 보낸다","h":"다른 명의 계좌를 요구하면 멈춘다. 이체확인증과 영수증을 보관한다.","due":{"a":"c","o":0,"biz":false}}]},{"title":"계약 직후","note":"잔금일까지 미루지 않는다","items":[{"id":"b18","must":1,"who":"세무서","t":"사업자등록 신청과 확정일자를 계약 직후에 끝낸다","h":"계약서만 있으면 세무서에서 같은 날 받는다. 계약 당일 오후에 가면 가장 좋다. 미리 해 두면 잔금과 인도 다음 날 0시에 권리가 생긴다.","d":"사업자등록 신청과 인도가 끝나야 건물이 팔리거나 뒤에 근저당이 생겨도 임차권을 주장할 수 있다(대항력). 확정일자는 경매 때 순서대로 보증금을 받게 해 주는 날짜 도장이다. 한 층만 빌리므로 빌린 부분을 표시한 평면도를 계약서에 붙이고 세무서에도 낸다. 영업신고 전이어도 사업계획서로 신청할 수 있다. 공사비 부가세를 환급받으려면 일반과세자로 신청한다. 술을 팔 계획이면 주류 판매를 표시한다.","due":{"a":"c","o":5,"biz":true}},{"id":"b20","who":"세무서 · 구청","t":"임대인의 미납 국세와 지방세를 열람한다","h":"계약서와 신분증을 들고 간다. 계약한 뒤에는 임대인 동의 없이 볼 수 있다.","d":"체납이 나오면 특약대로 해제를 요구한다. 세금은 내 보증금보다 먼저 가져갈 수 있다.","due":{"a":"c","o":5,"biz":true}}]},{"title":"잔금 전","items":[{"id":"b17","t":"잔금 이체 한도를 미리 올린다","h":"잔금을 한 번에 보낼 수 있는지 1월 15일 금요일까지 은행 앱에서 확인한다.","calc":"balwarn","due":{"a":"b","o":-2,"biz":true}}]},{"title":"잔금일","items":[{"id":"b15","t":"전 임차인의 영업신고가 남아 있는지 구청에 묻고, 잔금일에 폐업신고 접수증을 받는다","h":"같은 자리에 살아 있는 영업신고가 있으면 내 신고가 막힌다. 없으면 이 항목은 바로 체크한다.","d":"월세·관리비·공과금 영수증, 인터넷과 렌탈 약정 해지를 확인한다. 영업신고를 승계하면 행정처분 이력이 따라오니 새로 신고하는 쪽이 깔끔하다.","due":{"a":"b","o":0,"biz":true}},{"id":"b16","must":1,"t":"송금 직전에 등기부를 다시 떼고, 잔금도 소유자 계좌로","h":"계약일 이후 달라진 것이 있으면 송금하지 않는다.","due":{"a":"b","o":0,"biz":false}},{"id":"b19","t":"인도 상태를 사진과 영상으로 찍고 계량기 수치를 남긴다","h":"나갈 때 원상복구 기준이 된다. 날짜가 보이게 찍는다.","due":{"a":"b","o":0,"biz":false}}]}],"info":[{"k":"t","t":"계약 뒤 중도금을 조금 보내 두면 임대인이 계약을 못 깬다","d":"계약금만 받은 임대인은 두 배를 돌려주고 해제할 수 있다. 중도금이 들어가면 못 한다. 나도 마음대로 못 깨니 영업신고 해제 특약이 먼저다. 근저당 뒤에 놓이는 돈이 늘어나는 점도 본다."},{"k":"s","t":"중개보수는 계약서 쓰기 전에 합의한다","d":"상한은 4억 5천만원의 0.9%인 405만원이다(부가세 별도). 그 안에서 협의한다."},{"k":"t","t":"기간은 1~2년, 임차인 중도 해지 특약","d":"짧게 써도 10년까지 갱신을 요구할 수 있다. \"3개월 전 통지로 해지\" 문구를 넣는다."},{"k":"r","t":"관리비 인상은 월세와 합쳐 연 5% 이내로","d":"관리비에는 5% 상한이 없다고 본 판결이 있어 우회 통로가 된다. 특약으로 막는다."},{"k":"r","t":"재건축·철거 계획 조항이 있는지 본다","d":"공사 시기를 계약 때 구체적으로 고지받으면 임대인이 갱신을 거절할 수 있다."},{"k":"r","t":"제소전화해를 요구받으면 법 기준대로만","d":"다툼 전에 법원에서 미리 합의를 받아 두는 절차다. \"월세 2개월분만 밀려도 해지\", 갱신·권리금 포기 문구는 뺀다."},{"k":"t","t":"법인 전환과 양도 때 임대인이 동의한다는 특약","d":"가게를 법인 명의로 옮기거나 넘길 때를 대비한 문구다. 넣을 수 있으면 넣는다."},{"k":"t","t":"법무부 상가 임대차 표준계약서를 쓴다","d":"2026년 5월 개정본에 관리비 항목표가 들어 있다."}]},{"hash":"build","name":"공사","short":"공사","sub":"견적, 도면, 현장 확인","lead":"잔금 다음 날 착공해야 오픈일을 맞춘다. 업체, 도면, 발주는 12월 안에 끝낸다.","groups":[{"title":"12월에 끝낼 것","items":[{"id":"c1","t":"화구 방식과 주방 집기 목록을 먼저 정한다","h":"이 목록이 나와야 전기·가스 용량, 급배수 위치, 후드 크기가 정해진다.","d":"갈비찜을 테이블에서 끓여 내는 방식이면 테이블마다 화구가 들어가 전기나 가스 용량이 크게 늘어난다. 찜솥, 냉장·냉동고, 식기세척기, 온수기의 크기와 전기 용량을 적는다.","due":{"a":"c","o":5,"biz":true}},{"id":"c2","who":"한전 123 · 가스회사","t":"전기와 가스 증설 비용과 기간을 묻는다","h":"소매점이던 자리라 전기 용량이 작고 가스 배관이 없을 수 있다. 한전 선로 공사가 필요하면 신청 뒤 2주 안팎이 걸린다.","d":"신청은 전기공사 업체와 가스 시공 업체가 대신 한다. 임대인 동의 서류가 필요하니 특약의 증설 동의와 함께 받는다. 가스를 새로 끌어와야 하면 \"도로를 파야 하는지, 겨울에도 공사가 되는지\"부터 묻는다. 안 되면 전기 조리 기구로 간다. 신청은 1월 4일까지 한다.","fields":[{"id":"m_c2","label":"들은 답","type":"text","ph":"비용, 기간, 담당자"}],"due":{"a":"c","o":5,"biz":true}},{"id":"c6","t":"도면 확정: 주방 급배수·콘센트·후드, 홀 동선","h":"치수는 3D가 아니라 평면도와 입면도에 있다.","d":"구청 시설조사 항목도 도면에 넣는다: 배수구 덮개, 손 씻는 시설, 뚜껑 있는 폐기물통, 식기 살균소독기, 방충망. 영업장 100㎡ 이상은 가스누출 자동차단장치 대상이니 가스 공사 견적에 들어 있는지 본다.","due":{"a":"c","o":12,"biz":true}},{"id":"c3","t":"업체 2~3곳에 같은 도면과 같은 사양으로 견적","h":"공정별로 나뉜 견적을 받는다. '별도 공사'가 무엇인지 따로 적게 한다.","fields":[{"id":"q_a","label":"업체 A 총액","unit":"만원","ph":""},{"id":"q_b","label":"업체 B 총액","unit":"만원","ph":""},{"id":"q_c","label":"업체 C 총액","unit":"만원","ph":""}],"calc":"quote","due":{"a":"c","o":17,"biz":true}},{"id":"c4","who":"홈택스 · KISCON(건설업체 조회)","t":"업체가 등록 업체이고 세금계산서를 끊는지 조회","h":"\"현금가, 부가세 제외\" 견적은 환급받을 10%가 사라진다.","d":"공사비 1,500만원 이상이면 실내건축공사업 등록 업체여야 한다. 계약이행·하자보수 보증보험 증권을 요구한다.","due":{"a":"c","o":17,"biz":true}},{"id":"c5","t":"공사 계약서에 준공일·지체상금·하자 기간을 숫자로","h":"도면, 내역서, 공정표를 붙인다. 대금은 공정별로 나누고 잔금은 하자 확인 뒤에 준다.","d":"지체상금은 공사가 늦어진 날만큼 업체가 물어 주는 돈이다. 비워 두면 못 받을 수 있으니 하루 0.1% 이상이나 하루 15만원처럼 숫자로 적는다. 하자 기간은 공종별로 적는다(실내건축 1년, 설비 2년, 방수 3년). 가스 완성검사와 소방 완비증명 날짜도 공정표에 넣는다.","due":{"a":"b","o":-17,"biz":true}},{"id":"f1","who":"키프리스","t":"간판 만들기 전에 가게 이름을 상표 검색한다","h":"프랜차이즈를 하려면 이름부터 지켜야 한다. 같거나 비슷한 이름이 이미 있으면 이름을 바꾼다.","d":"지명이나 갈비찜 같은 흔한 말만으로 된 이름은 등록이 안 된다. 간판을 건 뒤 이름을 바꾸면 직영 1년을 다시 세야 할 수 있다.","due":{"a":"c","o":10,"biz":true}},{"id":"f2","who":"특허로","t":"상표를 출원한다 (43류 음식점업)","h":"출원료는 1류당 4만 6천원이다. 간판을 만들기 전에 낸다. 심사는 1년 넘게 걸린다.","d":"상표를 쓰고 있거나 쓸 준비 중이면 우선심사를 신청할 수 있다. 소스나 포장 상품까지 생각하면 29·30·35류 추가를 변리사에게 묻는다. 개인 명의로 낼지 나중에 세울 법인 명의로 낼지도 함께 정한다.","due":{"a":"c","o":14,"biz":true}},{"id":"c7","t":"집기·간판·냉난방기 발주, 입고일을 공정표에","h":"간판은 크기와 신고 여부를 구청에 확인한 뒤 만든다.","d":"서울은 가로형 간판이 1업소 1개, 폭은 업소 폭의 80% 이내다. 5㎡ 이상과 돌출간판은 신고·허가 대상이다. 1등급 냉난방기·냉장고는 구매비 40% 지원 대상이다. 2027년 1월 1일 이후에 사고 세금계산서, 1등급 라벨, 설치 사진을 남긴다.","due":{"a":"b","o":-10,"biz":true}},{"id":"c8","t":"철거 전에 석면조사 대상인지 확인하고 조사를 받는다","h":"철거 면적이 50㎡를 넘으면 조사가 의무다. 결과서가 있어야 1월 18일에 철거를 시작한다.","d":"잔금 전 출입 특약으로 1월 첫 주에 조사 기관을 부른다. 철거 업체가 대신 맡기기도 한다. 건물이 새것이면 생략할 수 있는지 업체에 묻는다. 안 하면 과태료가 크다.","due":{"a":"b","o":-10,"biz":true}}]},{"title":"공사 중","items":[{"id":"c9","t":"현장 확인: 바닥에 선 긋는 날, 배관을 덮기 전","h":"덮기 전에 줄자를 대고 찍는다. 방수는 물을 채워 아래층까지 확인한다.","d":"추가 비용이 생기는 변경은 금액을 문자로 합의한 뒤 진행시킨다.","due":{"a":"b","o":3,"biz":false}},{"id":"c13","t":"오픈일을 지킬지 미룰지 정한다","h":"1월 29일 금요일에 본다. 주방 방수와 바닥이 끝났는지, 전기와 가스 검사일이 2월 4일 이전으로 잡혔는지 본다. 하나라도 아니면 오픈을 2월 17일 이후로 미룬다.","d":"2월 3일까지 영업신고증이 안 나오면 2월 10일은 시험 영업으로 돌린다. 미루면 식자재 발주, 직원 출근일, 홍보 날짜를 바로 바꾼다. 카드 승인 예정일이 2월 10일 이후여도 시험 영업으로 돌린다. 날짜는 일정 화면 맨 아래에서 고친다.","due":{"a":"o","o":-12,"biz":true}},{"id":"c12","must":1,"t":"하자를 고친 뒤에 공사 잔금을 준다","h":"냉난방기·후드·온수기·차단기를 모두 돌려 본다. 바닥 물 고임과 배수도 본다. 잔금의 10%는 시험 운영에서 나온 하자를 고친 뒤 준다.","d":"준공 서류(최종 도면, 장비 설명서, AS 연락처)와 하자보수 보증 증권을 잔금과 맞바꾼다.","due":{"a":"o","o":-5,"biz":true}}]}],"info":[{"k":"t","t":"1월 18일부터 2월 5일까지 공정표","d":"평일 15일에 여유가 없다. 1. 18.~20. 철거. 1. 20.~23. 급배수·가스·전기 배관. 1. 23.~26. 주방 방수와 물 채움 시험. 1. 25.~29. 목공·천장·덕트·후드. 1. 28.~31. 타일과 바닥. 2. 1.~2. 도장·조명·냉난방. 2. 2.~3. 주방 기구와 간판. 2. 3.~4. 전기·가스 점검. 2. 3. 영업신고(늦어도 2. 5.). 2. 4.~5. 식자재 입고와 청소. 2. 6.~9. 시험 운영. 업체 공정표와 맞춰 본다."},{"k":"s","t":"공사와 집기 부가세는 조기환급으로 돌려받는다","d":"일반과세자가 세금계산서를 받아 조기환급을 신고하면 신고 기한에서 15일 안에 돌려받는다. 12월분은 1월 25일, 1월분은 2월 25일까지다. 공사비 1억원이면 약 1,000만원이다."},{"k":"s","t":"테이블오더·키오스크는 스마트상점 공고 뒤에 계약","d":"2026년에는 구입형 최대 500만원, 국비 최대 70%였다. 영업 중이어야 신청할 수 있다. 2027년 공고를 확인한다."},{"k":"r","t":"키오스크를 놓으면 호출벨 같은 보조 수단도","d":"2026년 1월부터 배리어프리 의무가 전면 시행됐다."},{"k":"r","t":"가스 배관을 바닥이나 벽에 묻는지 확인","d":"묻으면 완성검사와 매년 정기검사 대상이다."},{"k":"t","t":"공사 폐기물은 내놓기 전에 구청에 신고","d":"5톤 미만 공사장 생활폐기물은 배출 1~3일 전에 신고한다. 누가 하는지 업체와 정한다."},{"k":"r","t":"인부를 직접 부르면 산재보험부터 확인","d":"업체 도급이면 업체 책임이지만 내가 직접 고용하면 내가 가입자가 될 수 있다. 근로복지공단 1588-0075."}]},{"hash":"open","name":"오픈 준비","short":"오픈","sub":"교육, 보건증, 영업신고","lead":"설 연휴(2월 6~9일)에는 구청, 보건소, 은행 창구, 도매시장이 쉰다. 2월 5일 금요일이 사실상 마감이다.","groups":[{"title":"잔금 전에","items":[{"id":"d1","who":"한국외식업중앙회","t":"위생교육 6시간을 예약하고 수료","h":"영업신고에 수료증이 필요하다. 조리사 면허가 있으면 면제된다. 연말연시는 회차가 적으니 12월에 날짜를 잡는다.","d":"새로 영업하는 사람은 모여서 듣는 교육만 인정된다. 온라인은 안 된다. 교육비는 3만원 안팎이다.","due":{"a":"b","o":-9,"biz":true}},{"id":"d2","who":"서울시 자영업지원센터 1577-6119","t":"창업교육과 컨설팅을 이수한다","h":"무료다. 이수해야 서울시 창업기업자금(1억원 이내)을 신청할 수 있다.","due":{"a":"b","o":-9,"biz":true}},{"id":"d10","t":"화재보험은 잔금일부터, 재난배상책임보험은 영업신고 뒤 30일 안에 든다","h":"공사 중 화재도 대비한다. 1층 100㎡ 이상 음식점은 재난배상책임보험이 의무다.","d":"안 들면 기간에 따라 과태료가 10만원에서 300만원까지 나온다. 화재보험에 특약으로 넣을 수 있는지 묻는다. 다중이용업 대상이 되면 화재배상책임보험을 영업신고 전에 든다.","due":{"a":"b","o":-2,"biz":true}}]},{"title":"공사 기간에","items":[{"id":"d13","t":"메뉴별 원가표를 만들고 메뉴 수와 가격을 정한다","h":"소스, 고명, 포장재까지 넣어 계산한다. 메뉴판과 포스에 넣기 전에 끝낸다.","d":"한식 고깃집의 식재료비는 평균 매출의 42%다. 30~35%는 목표치다. 소갈비 시세가 10% 오를 때의 원가율도 계산해 둔다. 메뉴 수를 줄일수록 재고와 조리 시간이 줄어든다.","due":{"a":"o","o":-30,"biz":true}},{"id":"d4","who":"보건소","t":"보건증 검사: 나는 먼저, 직원은 뽑는 즉시","h":"결과서가 나와야 영업신고가 된다. 접수증으로는 안 된다. 대표 본인은 잔금 전 주에 받는다.","d":"발급에 평일 4~5일 걸린다. 연휴 전 주에 검사하면 오픈 전에 못 받는다.","due":{"a":"b","o":-7,"biz":true}},{"id":"d5","t":"인터넷, 포스, 카드단말기를 신청한다","h":"카드 가맹 심사는 영업신고증까지 내야 시작되고 평일 3~5일 걸린다. 신청하는 날 업체에 \"영업신고증을 2월 3일에 내면 2월 10일 전에 승인되나요?\"라고 묻고 답을 적는다. 안 된다고 하면 영업신고 목표를 2월 1일로 당긴다.","d":"다른 서류는 사업자등록증이 나오면 바로 맡겨 둔다. 사업용 계좌와 카드도 만든다. 술을 팔면 주류구매전용카드를 은행에 신청한다. 도매상을 정한 날 은행에 걸리는 기간을 묻는다.","due":{"a":"o","o":-21,"biz":true}},{"id":"d6","t":"직원 채용, 근로계약서, 4대보험","h":"두루누리(보험료 80% 지원)를 4대보험 신고와 함께 신청한다. 임금명세서 양식도 만들어 둔다.","d":"2027년 최저임금은 시급 10,700원이다. 임금명세서는 급여일마다 주고 임금대장은 3년 보관한다. 주방 보조와 설거지 직원은 수습 기간에도 최저임금을 깎을 수 없다. 주 15시간 이상 일하면 주휴수당을 준다. 성희롱 예방교육은 10명 미만이면 자료 게시로 갈음할 수 있다. 연휴 시험 운영에 나올 수 있는지도 채용 때 정한다.","due":{"a":"o","o":-21,"biz":true}},{"id":"e1","who":"홈택스","t":"공사·집기 부가세 조기환급을 신고한다","h":"12월에 받은 세금계산서는 1월 25일까지, 1월분은 2월 25일까지, 2월분은 3월 25일까지 신고한다. 12월에 사업자등록을 했으면 매출이 없어도 1월 25일 신고는 해야 한다.","d":"신고 기한에서 15일 안에 환급된다. 사업자등록 전에 받는 세금계산서는 대표자 주민등록번호로 받는다. 첫 신고는 세무사에게 한 번 확인한다.","due":{"a":"b","o":7,"biz":true}},{"id":"d15","t":"네이버 스마트플레이스와 카카오맵에 가게를 등록한다","h":"사업자등록증이 나오면 바로. 메뉴, 가격, 사진, 영업시간을 넣는다. 반영에 며칠 걸릴 수 있다.","due":{"a":"o","o":-14,"biz":true}},{"id":"d7","t":"식자재와 주류 거래처를 정하고 설 연휴 마지막 배송일을 확인","h":"오픈 첫 주 물량을 2월 5일까지 받아야 할 수 있다.","due":{"a":"o","o":-12,"biz":true}}]},{"title":"영업신고와 마지막 주","items":[{"id":"d8","must":1,"who":"송파구청 민원행정과 02-2147-5095","t":"영업신고 접수","h":"주방 시설을 갖춘 뒤에 한다. 2월 3일 수요일이 목표다. 2월 5일 금요일이 마지막 날이다.","d":"위생교육 수료증, 건강진단결과서, 임대차계약서, 신분증을 낸다. 수수료 28,000원과 등록면허세. LPG를 쓰면 완성검사증명서, 다중이용업 대상이면 소방 완비증명도 낸다. 상담은 보건위생과 02-2147-3432. 서류가 맞으면 바로 처리되고, 신고 뒤 1개월 안에 시설을 확인하러 나온다.","due":{"a":"o","o":-7,"biz":true}},{"id":"d9","who":"세무서 · 카드단말기 업체","t":"영업신고증이 나온 날 세무서와 카드단말기 업체에 낸다","h":"카드 가맹 서류는 미리 맡겨 두고 영업신고증만 당일 보낸다. 늦으면 오픈일에 카드 결제가 안 된다.","due":{"a":"o","o":-7,"biz":true}},{"id":"d14","t":"포스에 메뉴를 넣고 시험 결제를 해 본다","h":"카드, 간편결제, 현금영수증, 주방 프린터까지. 카드 승인이 아직이면 승인 예정일을 업체에 다시 묻고, 오픈일에 쓸 계좌이체 안내문을 준비한다.","due":{"a":"o","o":-5,"biz":true}},{"id":"d11","t":"메뉴판 원산지 표시, 부가세 포함 가격표, 법정 표지","h":"소고기·돼지고기·쌀·김치 원산지. 금연구역 표지와 CCTV 안내판도 붙인다.","d":"CCTV 안내판에는 설치 목적, 촬영 범위와 시간, 관리책임자 연락처를 적는다. 녹음은 금지다. 술을 팔면 19세 미만 판매 금지 표시도 붙인다. 원산지 미표시는 1천만원 이하 과태료다.","due":{"a":"o","o":-5,"biz":true}},{"id":"d12","t":"초도 식자재 입고, 연휴에 시험 운영","h":"연휴 나흘을 직원 교육과 지인 시식으로 쓴다. 실제 결제까지 돌려 본다.","d":"오픈·마감 순서와 역할표(홀, 주방, 계산대)를 만들어 써 보고 고친다. 고장 났을 때 걸 설비·포스·가스·인터넷 번호를 한 장에 적어 계산대에 붙인다. 메뉴와 좌석은 줄여서 시작한다. 교육 시간도 임금을 준다. 직원이 5명 이상이면 설 연휴는 유급휴일이다. 그날 일하면 시급제 직원은 평소의 2.5배를 받고, 월급제 직원은 하루치의 1.5배를 더 받는다. 노무사에게 한 번 확인한다. 주방에는 K급 소화기를 둔다.","due":{"a":"o","o":-5,"biz":true}}]}],"info":[{"k":"t","t":"개업 자금은 여유 있게","d":"보증금, 공사, 집기, 간판, 초도 식재료 외에 3~6개월 치 고정비를 운영 자금으로 따로 둔다. 공사는 견적보다 10~20% 더 드는 경우가 많다."},{"k":"r","t":"저리 융자는 개업 직후에는 대부분 못 쓴다","d":"식품진흥기금은 영업 1년 뒤, 안심통장도 업력 1년이 필요하다. 초기 자금은 따로 준비한다."},{"k":"t","t":"인허가 비용","d":"영업신고 28,000원, 등록면허세 27,000원부터, 보건증 약 3,000원."},{"k":"t","t":"음식물쓰레기와 폐식용유 배출 방법을 구청 청소 담당에 묻는다","d":"200㎡ 미만은 전용용기와 납부필증 방식이다. 첫날부터 쓰레기가 나온다."},{"k":"r","t":"가격표를 안 붙이거나 더 받으면 바로 영업정지","d":"2026년 9월부터 1차 영업정지 5일, 2차 10일, 3차 20일이다. 가격표는 손님이 실제로 내는 금액으로 적는다."},{"k":"r","t":"매장에서 못 쓰는 일회용품을 확인하고 소모품을 산다","d":"매장 안에서는 일회용 플라스틱 컵, 접시, 나무젓가락, 비닐 식탁보를 못 쓴다. 제도가 바뀐다는 보도가 엇갈리니 소모품을 사기 전에 구청 청소 담당에 묻는다."},{"k":"t","t":"매장 음악은 공연권료 대상이 아니다","d":"일반음식점은 대상 업종이 아니다. 다만 개인용 음악 앱은 약관상 매장 재생이 막혀 있을 수 있다."}]},{"hash":"run","name":"영업 첫 달","short":"영업","sub":"지원, 가입, 세금 달력","lead":"개업 첫 달에 한 번만 해 두면 되는 것을 추렸다. 매일 하는 관리는 아래 정보에 있다.","groups":[{"title":"지원과 대출","items":[{"id":"e5","who":"서울신용보증재단 1577-6119","t":"창업기업자금과 송파구 특별보증을 문의한다","h":"창업기업자금은 1억원 이내에 이자 1.8% 지원. 송파구 특별보증은 5천만원, 업력 조건을 확인한다.","due":{"a":"o","o":7,"biz":true}},{"id":"e10","who":"1551-1212","t":"고효율기기 지원 공고를 확인하고 신청한다","h":"부가세를 뺀 구매비의 40%, 품목당 160만원 한도. 2026년에는 2월 9일에 접수를 시작했고 예산이 떨어지면 마감했다.","due":{"a":"o","o":2,"biz":true}}]},{"title":"가입과 등록","items":[{"id":"e2","t":"서울페이(송파사랑상품권)와 땡겨요 가맹","h":"상품권 결제는 수수료가 없다. 땡겨요 중개 수수료는 2%다.","due":{"a":"o","o":7,"biz":true}},{"id":"e3","t":"노란우산과 자영업자 고용보험에 가입한다","h":"노란우산은 소득공제 연 최대 600만원에 서울시 장려금이 붙는다.","due":{"a":"o","o":20,"biz":true}},{"id":"e7","t":"세금 기한과 임대차 만기를 달력에 넣는다","h":"부가세 1월·7월 25일, 종합소득세 5월, 원천세 매달 10일.","d":"계약 갱신은 만기 6개월 전부터 1개월 전 사이에 문자나 내용증명으로 요구한다.","fields":[{"id":"d_expire","label":"임대차 만기일","type":"date"}],"calc":"renew","due":{"a":"o","o":7,"biz":true}}]}],"info":[{"k":"t","t":"식품안심업소(위생등급)는 신청 자격부터 묻는다","d":"평가는 무료이고 85점 이상이면 3년간 지정된다. 다만 불법건축물이 있으면 신청이 안 된다는 안내가 있다. 대장의 위반건축물 표시가 걸리는지 식품안전관리인증원 051-933-0100에 먼저 묻는다."},{"k":"t","t":"매일","d":"매출·손님 수·날씨 기록, 식재료 입고량과 폐기량, 냉장 0~5℃와 냉동 영하 18℃ 이하 확인, 소비기한 지난 재료 폐기, 가스 밸브 마감 점검."},{"k":"t","t":"매달","d":"메뉴별 판매 수와 원가율, 후드 필터와 그리스트랩 청소, 해충 방제, 월세 이체 기록 보관, 직원 급여 원천세(매달 10일)."},{"k":"t","t":"매년","d":"보건증 갱신(본인과 직원), 식품위생교육 3시간, 보험 갱신, 1월 최저임금 확인, 등기부 다시 보기."},{"k":"r","t":"월세는 3기 연체 금지","d":"3개월분이 밀리면 해지 사유이고 갱신과 권리금 보호도 잃는다. 경매 소문이 돌아도 월세는 낸다."},{"k":"r","t":"보증금을 받기 전에는 폐업신고와 퇴거를 하지 않는다","d":"사업자등록이 대항력 요건이다. 못 받고 나가야 하면 임차권등기명령(이사해도 권리를 남겨 두는 법원 절차)을 먼저 한다."},{"k":"r","t":"보증금·월세·기간이 바뀌면 사업자등록 정정신고","d":"세무서에서 정정신고와 확정일자를 다시 받는다."},{"k":"r","t":"술 주문은 신분증 확인, CCTV는 계산대를 비추게","d":"청소년 주류 제공은 1차 영업정지 7일이다. 확인한 사실이 영상으로 입증되면 면제될 수 있다."},{"k":"r","t":"주차장과 보도에 테이블·천막을 내놓지 않는다","d":"가게 밖 가설물은 위반건축물 표시로 이어진다. 영업장 밖 영업으로도 걸린다."},{"k":"r","t":"원산지가 적힌 거래명세서와 영수증은 6개월 보관","d":"법정 의무다. 소고기를 쓰는 가게는 단속이 잦다. 안 지키면 1천만원 이하 과태료다."},{"k":"r","t":"리뷰 이벤트 경품으로 술을 주지 않는다","d":"주류나 주류 교환권을 경품으로 주는 것은 금지다. 대가를 준 리뷰는 대가성 표시가 필요하다."},{"k":"t","t":"매출이 통장에 들어오는 날을 자금 계획에 넣는다","d":"카드는 결제일에서 2~3영업일 뒤, 배달앱은 며칠 뒤에 들어온다. 연휴에는 더 밀린다."},{"k":"t","t":"직원 수에 따라 달라지는 것","d":"5명 이상이면 연장·야간·휴일 가산수당과 연차가 적용된다. 10명 이상이면 취업규칙 신고가 필요하다. 주휴수당과 퇴직금은 규모와 무관하다."},{"k":"s","t":"부가세 신고서에 두 공제가 들어갔는지 확인","d":"카드·현금영수증 매출세액공제(1.3%, 연 1,000만원 한도)와 의제매입세액공제(면세 식재료 값의 일부를 세금에서 빼 주는 것)."}]},{"hash":"franchise","name":"프랜차이즈 준비","short":"가맹","sub":"장부, 레시피, 정보공개서","lead":"가맹점을 모집하려면 직영점을 1년 이상 운영해야 한다. 2월 10일에 열면 빠르면 2028년 2월이다. 그때 필요한 것을 첫날부터 쌓는다. 상표 검색과 출원은 간판을 만들기 전에 해야 해서 공사 단계에 넣었다.","groups":[{"title":"첫날부터","items":[{"id":"f4","who":"세무사","t":"첫날부터 매출 증빙과 장부를 남긴다","h":"영업신고증, 영업 개시일, 첫 달 매출 자료가 직영점 1년 운영의 증거다.","d":"세무 신고가 재무제표로 이어지게 세무사와 정한다. 정보공개서 등록에 직전 3개 사업연도 재무제표를 낸다(3년이 안 되면 있는 기간만). 가맹 희망자에게 예상 매출을 제시할 때는 서면과 산출 근거가 의무다.","due":{"a":"o","o":7,"biz":true}},{"id":"f5","t":"레시피와 조리 매뉴얼을 문서로 만들고 비밀유지 서약을 받는다","h":"비밀로 관리해야 영업비밀로 보호받는다. 접근 권한을 정해 둔다.","d":"재료는 그램으로, 시간은 분으로 적는다. 메뉴별 원가와 버린 양을 매달 남긴다. 나중에 예상 매출 산출 근거가 된다. 지식재산처(옛 특허청)의 영업비밀 원본증명 제도로 작성 시점을 증명해 둘 수 있다.","due":{"a":"o","o":30,"biz":true}}]},{"title":"직영 1년 뒤","items":[{"id":"f8","who":"서울시 공정경제과","t":"정보공개서를 등록한다","h":"등록 전에 가맹금을 받거나 계약하면 형사처벌 대상이다.","d":"등록 뒤에도 정보공개서와 계약서를 준 날부터 14일(전문가 자문 시 7일)이 지나야 가맹금을 받을 수 있고, 가맹금은 예치기관에 맡긴다. 처리 기한은 신청일부터 30일이다.","due":{"a":"o","o":365,"biz":true}}]}],"info":[{"k":"r","t":"허위·과장 예상 매출은 가장 무겁게 처벌된다","d":"5년 이하 징역 또는 3억원 이하 벌금, 손해의 3배 이내 배상. 2026년 8월에도 정보공개서 미제공 등으로 과징금 7,200만원과 1억 9,700만원 사례가 나왔다."},{"k":"r","t":"필수 품목과 영업지역은 계약서에 적어야 한다","d":"본부가 강제하는 품목의 종류와 공급가 산정 방식, 가맹점 영업지역이 계약서 필수 기재 사항이다."},{"k":"t","t":"소스와 양념육 공급 방식은 1년 안에 정한다","d":"음식점 주방에서 만든 것은 다른 매장에 공급할 수 없다고 보고 계획한다. 소스는 식품제조가공업 등록, 양념육은 식육가공업 허가(HACCP 의무)가 필요하다. 직접 만들지 않으면 위탁 생산하고 유통전문판매업으로 공급하는 길이 있다."},{"k":"t","t":"지원 사업 공고 시기","d":"소상공인 도약 지원 4월, 서울 IP 패키지 5~6월, 정부 통합공고 12월 말. IP 패키지는 가맹점이 있는 본부를 제외하니 가맹 모집 전에 신청한다."},{"k":"t","t":"법인으로 바꿔도 운영 기간이 이어진다","d":"지금 사업자 명의인이 나중에 세울 법인의 임원으로 남아 있어야 운영 기간이 합산된다. 명의를 다른 사람으로 바꾸면 끊긴다. 영업신고는 양수 뒤 1개월 안에 지위승계 신고를 한다."},{"k":"t","t":"상담할 곳","d":"한국공정거래조정원 1588-1490, 서울시 공정경제과. 정보공개서 양식은 2028년 1월에 바뀔 예정이니 등록 시점의 양식을 확인한다."},{"k":"t","t":"프랜차이즈 전용 정부 지원 사업은 지금 없다","d":"예전의 유망 프랜차이즈화 지원은 확인되지 않는다. 소상공인 도약 지원(최대 1억원)과 IP 패키지(지원금 1,760만원)가 현실적인 대안이다."}]}],"support":{"lead":"돈이 큰 것부터 핵심 8개를 먼저 보여 준다. 금액과 조건은 2026년 기준이라 신청 전에 2027년 공고를 확인한다.","cats":["송파구","서울시","정부","세금","고용"],"whens":["개업 전","사업자등록 직후","개업 직후","직원을 뽑을 때","세금 신고 때","6개월에서 1년 뒤"],"items":[{"id":"s1","top":1,"cat":"서울시","when":"개업 전","t":"자영업지원센터 창업교육·컨설팅","d":"무료. 이수해야 창업기업자금을 신청할 수 있다. 상권분석도 해 준다.","amt":"무료","where":"1577-6119"},{"id":"s2","cat":"송파구","when":"개업 전","t":"경영지도사 무료 상담","d":"창업 예정자도 받는다. 상시 접수.","amt":"무료","where":"02-2147-2517"},{"id":"s3","top":1,"cat":"정부","when":"개업 전","t":"고효율기기 지원","d":"1등급 냉난방기·냉장고 구매비를 돌려준다. 2027년 1월 1일 이후에 사고 세금계산서, 1등급 라벨, 설치 사진을 남긴다.","amt":"부가세 뺀 값의 40%, 품목당 160만원","where":"1551-1212"},{"id":"s4","cat":"정부","when":"개업 전","t":"미소금융 창업자금","d":"신용 하위 20% 또는 차상위일 때. 자기자금 50%가 필요하고 잔금 지급 전에 신청한다.","amt":"최대 7천만원, 연 4.5%","where":"1397"},{"id":"s8","top":1,"cat":"세금","when":"사업자등록 직후","t":"부가세 조기환급","d":"일반과세자가 공사·집기 세금계산서를 받아 신고한다. 12월분은 1월 25일, 1월분은 2월 25일까지.","amt":"공사비의 10%","where":"홈택스"},{"id":"s5","top":1,"cat":"서울시","when":"사업자등록 직후","t":"창업기업자금","d":"창업교육 이수가 조건이다. 서울시가 이자 일부를 대신 낸다.","amt":"1억원 이내, 이자 1.8% 지원","where":"서울신보 1577-6119"},{"id":"s6","cat":"서울시","when":"사업자등록 직후","t":"경제활성화자금","d":"별도 자격 없이 신청한다. 심사에서 매출을 볼 수 있다.","amt":"5억원 이내","where":"서울신보 1577-6119"},{"id":"s7","cat":"정부","when":"사업자등록 직후","t":"소상공인 일반경영안정자금","d":"업력과 무관하다. 분기별로 접수하고 예산이 떨어지면 마감한다.","amt":"연 7천만원","where":"소진공 1533-0100"},{"id":"s9","cat":"송파구","when":"개업 직후","t":"송파사랑상품권(서울페이) 가맹","d":"상품권 결제는 수수료가 없고 2영업일 뒤 정산된다.","amt":"수수료 0","where":"1600-6120"},{"id":"s10","cat":"서울시","when":"개업 직후","t":"땡겨요 입점","d":"공공 배달앱. 주문이 쌓이면 서울배달상생자금(1억원 이내)도 신청할 수 있다.","amt":"중개 수수료 2%","where":"땡겨요 사장님 라운지"},{"id":"s11","top":1,"cat":"서울시","when":"개업 직후","t":"노란우산과 고용보험료 지원","d":"노란우산은 소득공제 연 200~600만원. 서울시가 월 2만원을 최대 1년 얹어 주고 자영업자 고용보험료도 일부 환급한다.","amt":"소득공제 최대 600만원","where":"02-2133-5159"},{"id":"s13","cat":"송파구","when":"개업 직후","t":"송파구 특별신용보증","d":"음식점도 된다. 업력 6개월 조건이 붙을 수 있으니 먼저 묻는다.","amt":"5천만원, 보증료 0.8%","where":"서울신보 송파 1577-6119"},{"id":"s14","cat":"송파구","when":"개업 직후","t":"송파구 식품진흥기금 융자","d":"시설 개선용이다. 단순 인테리어는 안 되고 담보가 필요하다.","amt":"5천만원, 연 3%","where":"02-2147-3432"},{"id":"s15","cat":"정부","when":"개업 직후","t":"식품안심업소 지정","d":"평가는 무료다. 85점 이상이면 3년간 지정된다. 불법건축물이 있으면 신청이 안 될 수 있어 먼저 묻는다.","amt":"무료","where":"051-933-0100"},{"id":"s16","cat":"정부","when":"개업 직후","t":"카드 수수료 우대 환급","d":"신규 가맹점은 일반 요율을 낸 뒤 매출 구간이 정해지면 차액을 자동으로 돌려받는다.","amt":"매출 3억 이하 0.4%","where":"자동"},{"id":"s17","cat":"정부","when":"개업 직후","t":"풍수해·지진재해보험","d":"보험료의 절반 이상을 정부와 지자체가 낸다.","amt":"보험료 55~100% 지원","where":"보험사"},{"id":"s18","top":1,"cat":"고용","when":"직원을 뽑을 때","t":"두루누리","d":"10명 미만 사업장에서 월 보수 270만원 미만 직원이 새로 가입할 때. 최대 36개월.","amt":"국민연금·고용보험료 80%","where":"1588-0075"},{"id":"s19","cat":"고용","when":"직원을 뽑을 때","t":"고용촉진장려금","d":"취업지원프로그램 이수자 등을 뽑아 6개월 넘게 고용하면 받는다. 5인 미만도 된다.","amt":"월 30~60만원, 1년","where":"고용24"},{"id":"s21","cat":"고용","when":"직원을 뽑을 때","t":"청년일자리도약장려금","d":"수도권은 5인 이상 사업장이 원칙이다. 채용 전에 참여 신청을 해야 한다.","amt":"1인 최대 720만원","where":"고용24 1350"},{"id":"s22","cat":"고용","when":"직원을 뽑을 때","t":"대체인력·근로시간 단축 지원금","d":"직원이 육아휴직이나 근로시간 단축을 쓸 때. 5인 미만도 된다.","amt":"대체인력 월 최대 140만원","where":"고용24"},{"id":"s20","cat":"세금","when":"직원을 뽑을 때","t":"통합고용세액공제","d":"직원 수가 늘면 소득세에서 공제된다. 1년 이상 고용이 유지돼야 한다. 금액은 세무사에게 확인한다.","amt":"1인당 수백만원대","where":"종소세 신고"},{"id":"s31","top":1,"cat":"세금","when":"세금 신고 때","t":"신용카드 매출세액공제","d":"매출 10억원 이하 개인사업자. 2027년 말까지 연장됐다.","amt":"1.3%, 연 1,000만원 한도","where":"부가세 신고"},{"id":"s32","top":1,"cat":"세금","when":"세금 신고 때","t":"의제매입세액공제","d":"면세 식재료(고기, 채소, 쌀) 매입분. 계산서를 모아 둔다. 반기 매출이 2억원 이하이면 9/109, 넘으면 8/108이다. 한도는 반기 매출의 60~75%에 공제율을 곱한 금액이다. 신고 때 세무사에게 확인한다.","amt":"매입액의 8/108 또는 9/109","where":"부가세 신고"},{"id":"s33","cat":"세금","when":"세금 신고 때","t":"창업중소기업 세액감면","d":"서울은 대표가 청년(15~34세)이거나 연 수입 1억 400만원 이하일 때만 해당한다.","amt":"소득세 50%, 5년","where":"종소세 신고"},{"id":"s34","cat":"세금","when":"세금 신고 때","t":"성실사업자 월세·의료비·교육비 공제","d":"성실사업자 요건을 갖추면 직장인처럼 공제받는다. 개업 초기에는 요건이 안 될 수 있다.","amt":"","where":"종소세 신고"},{"id":"s23","cat":"송파구","when":"6개월에서 1년 뒤","t":"착한가격업소","d":"영업 6개월 이상. 가격이 주변보다 낮아야 한다.","amt":"물품 지원","where":"02-2147-2510"},{"id":"s26","cat":"송파구","when":"6개월에서 1년 뒤","t":"모범업소","d":"연중 접수, 10월 실사. 지정되면 2년간 위생 검사가 면제될 수 있다.","amt":"","where":"02-2147-3432"},{"id":"s24","cat":"서울시","when":"6개월에서 1년 뒤","t":"안심통장","d":"개업 1년 뒤에 신청한다. 마이너스통장이다. 개업 1년 이상, 신용 600점 이상, 최근 3개월 매출 200만원 이상이 조건이다. 2026년 9월 4호 기준이다.","amt":"최대 2천만원","where":"1577-6119"},{"id":"s25","cat":"서울시","when":"6개월에서 1년 뒤","t":"서울시 식품진흥기금","d":"영업 1년이 지나야 한다. 시설 개선용.","amt":"1억원, 연 2%","where":"02-2147-3432"},{"id":"s27","cat":"정부","when":"6개월에서 1년 뒤","t":"소상공인 도약 지원","d":"영업 중인 소상공인의 사업화 자금. 2026년에는 4월에 접수했다.","amt":"최대 5천만~1억원","where":"소상공인24"},{"id":"s28","cat":"서울시","when":"6개월에서 1년 뒤","t":"소상공인 IP창출 종합패키지","d":"상표·디자인 권리화 지원. 가맹점이 있는 본부는 제외라 가맹 모집 전에 신청한다.","amt":"지원금 1,760만원","where":"서울지식재산센터"},{"id":"s29","cat":"정부","when":"6개월에서 1년 뒤","t":"스마트상점","d":"테이블오더·키오스크 도입비. 영업 중이어야 한다.","amt":"최대 500만원","where":"소진공"}],"no":[["송파구 중소기업육성기금 융자","음식점업은 제외 업종이다."],["경영안정바우처 25만원","2025년 말 이전에 개업한 사업자만 해당한다."],["외국인(E-9) 고용","업력 5년 이상이어야 한다."],["백년가게","업력 30년 이상이다."],["예비창업패키지","기술·혁신 창업이 대상이다."],["악취 방지시설 보조금","2026년 사업은 끝났다. 2027년 공고가 나오면 다시 본다."]],"note":"금액과 조건은 2026년 공고와 보도 기준입니다. 송파구·서울시·정부 모두 2027년 공고가 아직 나오지 않았습니다. 정부 통합공고는 작년에 12월 29일에 나왔습니다."},"building":{"title":"이 건물 서류 분석","lead":"등기부와 건축물대장을 읽고 정리한 것이다. 금액과 날짜 같은 자세한 내용은 PDF에 있다.","verdicts":[{"k":"g","t":"계약할 호실 장(전유부): 위반 표시 없음","d":"압류·가압류도 없다."},{"k":"w","t":"건물 전체 장(표제부): 위반건축물 표시 있음","d":"다른 호실 건이 남은 것으로 보인다. 우리 영업신고와 무관한지 구청 전화로 확정한다."},{"k":"g","t":"용도: 1층은 음식점 가능","d":"대장에는 소매점으로 적혀 있다. 근린생활시설끼리라 용도변경 절차가 필요 없다. 정화조 용량만 구청 전화로 확인한다."},{"k":"b","t":"보증금은 선순위 근저당 뒤 순위","d":"경매로 넘어가면 임차권을 낙찰자에게 주장할 수 없다. 보증금은 낮게, 시설비 회수 기간은 짧게 잡는다."}],"facts":[["소유자","대리 계약이면 위임장·인감증명서·본인 통화가 필수다."],["근저당","선순위 근저당이 있다. 금액과 날짜는 등기부와 PDF에서 본다."],["그 밖","압류·가압류·신탁 없음."],["면적","등기부와 대장의 면적이 다르다. 계약서에 대장 기준이라고 적는다."],["토지","토지 등기부도 확인했다. 잔금일에 건물과 함께 다시 뗀다."],["계약할 곳","1층. 출입구가 바깥 지면과 바로 이어지면 소방 완비증명 대상에서 빠진다. 재난배상책임보험은 의무다."]],"calls":[{"t":"송파구 보건위생과 식품위생팀","tel":"02-2147-3432","d":"표제부에 위반건축물 표시가 있는데 우리 호실에서 일반음식점 영업신고가 수리되는지. 정화조 용량이 충분한지."},{"t":"송파구청 건축과","tel":"02-2147-2000","d":"표제부에 남은 위반이 무엇인지, 우리 호실에 걸린 시정명령이 없는지."},{"t":"송파구청 하수 담당","tel":"02-2147-2000","d":"음식점으로 바꾸면 하루 오수가 몇 ㎥ 늘어나는 것으로 계산되는지."},{"t":"송파소방서 예방과","tel":"","d":"다중이용업 해당 여부와 완비증명까지 걸리는 기간. 119가 아니라 소방서 대표번호로 건다."}],"risks":[{"k":"r","t":"월세를 보증금에서 까겠다는 말은 통하지 않는다","d":"경매 소문에 월세를 끊으면 3기 연체로 해지된다."},{"k":"r","t":"상속이 생기면 상속인이 정해질 때까지 월세는 법원에 공탁한다","d":"상속인이 정해지기 전에 자녀 한 명에게 보내면 이중 지급 위험이 있다."},{"k":"t","t":"임대인에게 대출 잔액 확인서를 부탁한다","d":"채권최고액은 보통 원금의 120~130%다."},{"k":"t","t":"SGI서울보증에 상가보증금 보험을 문의한다","d":"근저당이 많아 거절될 수 있지만 가입되면 보증금을 지킨다."},{"k":"s","t":"전세권 등기에는 돈을 쓰지 않는다","d":"순위는 근저당 뒤 그대로다."}],"note":"등기부는 계약일과 잔금일에 다시 떼야 합니다. 위 내용은 2026. 12. 6. 발급분을 읽은 결과입니다."},"terms":{"title":"특약 문안 전체","note":"초안이다. 중개사와 다듬어 쓴다. ○ 표시는 등기부와 대장을 보고 채운다. 하루 20만원은 제안값이다. 잔금일이 바뀌면 문안의 날짜도 고친다.","core":["제2조","제4조","제5조","제9조"],"text":"특약사항\n\n제1조 (신규 계약) 본 계약은 임대인과 임차인이 새로 체결하는 임대차계약이다. 종전 임차인의 연체 차임, 관리비, 원상복구 의무 등 일체의 채무는 임차인에게 승계되지 않는다. 목적물은 건축물대장상 1층 ○○○㎡ 전부이며 별지 도면에 표시한 부분이다.\n\n제2조 (영업신고와 해제) ① 임차인은 목적물을 일반음식점으로 사용한다.\n② 다음 사유로 2027. 2. 26.까지 일반음식점 영업신고가 수리되지 않거나, 잔금일 전에 관할 관청이 수리할 수 없다는 의견(공문, 민원 회신, 담당자 문자나 전자우편)을 밝힌 때에는 임차인은 그 사실을 안 날부터 14일 안에 서면(문자 포함) 통지로 계약을 해제할 수 있다.\n 1. 건축물대장의 위반건축물 표시 또는 시정명령\n 2. 건축물의 용도, 정화조 용량, 하수 관련 사유\n 3. 건물 공용 부분의 소방시설 등 법령 부적합\n 4. 그 밖에 임차인의 책임 없는 건물과 토지에 관한 사유\n③ 제2항에 따라 해제되면 임대인은 통지일부터 7일 안에 계약금, 보증금, 이미 받은 차임과 관리비 등 받은 돈 전액을 반환하고, 늦으면 다 갚는 날까지 연 12%의 지연손해금을 더한다. 임차인은 원상복구 의무 없이 현 상태로 반환한다.\n④ 제2항 제1호의 사유로 해제되면 임대인은 임차인이 지출한 공사비 중 증빙이 있는 금액을 ○○○○만원 한도에서 배상한다.\n\n제3조 (위반건축물) ① 임대인은 계약일 현재 건축물대장 표제부의 위반건축물 표시가 목적물이 아닌 다른 부분에 관한 것임을 확인한다.\n② 임차인이 설치하지 않은 부분의 위반으로 나온 시정명령과 이행강제금은 임대인이 자기 비용으로 해결하고, 통지를 받으면 7일 안에 임차인에게 알린다. 그 위반으로 임차인의 영업신고나 영업이 막히면 임차인은 계약을 해지하고 손해배상을 청구할 수 있다.\n③ 임차인은 목적물과 그 주변에 허가 없는 증축물, 천막, 가설물을 설치하지 않는다.\n\n제4조 (권리 변동 금지) ① 임대인은 계약일부터 잔금 지급일 다음 날(2027. 1. 19.)까지 목적물과 그 대지에 근저당권, 전세권, 가등기 등 권리를 새로 설정하지 않고 기존 근저당권의 채권최고액을 늘리지 않는다.\n② 임대인은 계약일 현재 등기부에 적힌 근저당권(채권최고액 합계 ○○억 ○,○○○만원) 외에 담보, 국세와 지방세 체납이 없음을 확인한다.\n③ 임차인은 잔금 지급 직전에 등기사항증명서를 확인한다. 계약일 이후 변동이 있으면 잔금 지급을 미룰 수 있고 이는 이행지체가 아니다.\n④ 임대인이 제1항을 위반하거나 제2항이 사실과 다르면 임차인은 계약을 해제할 수 있다. 임대인은 받은 돈 전액을 즉시 반환하고 손해를 배상한다.\n\n제5조 (인도와 공사) ① 임대인은 2027. 1. 18. 잔금을 받는 즉시 목적물을 종전 임차인의 집기와 폐기물이 없는 비운 상태로 인도하고 열쇠를 넘긴다. 임차인은 그날부터 공사를 시작한다.\n② 인도가 늦어지면 임대인은 늦어진 하루마다 20만원을 지급하고 차임 발생일을 그만큼 늦춘다. 7일 넘게 늦어지면 임차인은 계약을 해제할 수 있고 임대인은 받은 돈 전액을 반환한다.\n③ 임대인은 계약일부터 잔금일 전에도 미리 연락을 받고, 종전 임차인의 영업에 지장이 없는 시간에 실측, 견적, 석면조사, 설비 점검을 위한 출입을 허용한다.\n④ 차임은 2027. ○. ○.부터 발생한다. 관리비와 공과금은 인도일부터 임차인이 부담한다.\n\n제6조 (공사와 인허가 동의) ① 임대인은 다음 사항에 동의하고, 필요한 동의서와 서류를 요청받은 날부터 3일 안에 내준다. 잔금일 전의 신청도 같다.\n 1. 전기 계약전력 증설, 도시가스 인입과 용량 증설\n 2. 배기 덕트와 실외기 설치\n 3. 간판 설치와 신고\n 4. 영업신고, 사업자등록 등 관청 절차\n② 임차인 전용 설비의 비용은 임차인이 부담한다. 정화조 증설, 하수도 원인자부담금 등 건물에 귀속되는 비용은 임대인이 부담한다.\n\n제7조 (수선) 누수, 구조 균열, 정화조, 공용 급배수와 전기 간선, 외벽과 옥상 방수는 임대인이 수선한다.\n\n제8조 (원상복구) ① 원상복구는 임차인이 새로 설치한 시설에 한한다. 인도일 현재의 상태(별지 사진), 종전 임차인이 설치한 시설, 통상의 사용으로 생긴 마모는 제외한다.\n② 제6조에 따라 설치한 전기, 가스, 급배수, 덕트 설비는 철거하지 않아도 된다.\n\n제9조 (임대인 확인 사항) ① 임대인은 계약일 현재 성년후견, 한정후견, 특정후견 개시 심판을 받았거나 그 청구가 진행 중인 사실이 없고, 본 계약을 본인의 뜻으로 직접 체결함을 확인한다. 임대인은 계약일에 후견등기사항 부존재증명서를 임차인에게 내주고 계약서에 붙인다.\n② 임대인은 잔금 지급일 다음 날까지 목적물을 매도하거나 증여하지 않는다. 그 뒤 목적물을 넘길 때에는 넘겨받는 사람에게 본 계약 내용을 미리 알린다.\n③ 임대인은 비상시 연락할 가족 1인의 이름과 연락처를 임차인에게 알려 준다.\n\n제10조 (차임 등) ① 차임과 관리비는 부가가치세 별도이며 임대인은 세금계산서를 발행한다.\n② 차임과 관리비의 인상은 둘을 합쳐 연 5% 이내로 한다.\n③ 임대인은 임차인이 같은 영업을 법인 명의로 바꾸거나 공동사업자를 변경하는 데 동의한다. 법인으로 바꾸면 대표자 개인이 법인과 연대하여 책임진다.\n\n제11조 (철거와 재건축) 임대인은 계약 체결 당시 목적 건물의 철거나 재건축 계획이 없고, 그런 계획을 임차인에게 고지한 사실이 없음을 확인한다.\n\n제12조 (중도 해지) 임차인은 3개월 전에 서면(문자 포함)으로 알리고 계약을 해지할 수 있다. 임대인은 해지일에 목적물을 돌려받으면서 보증금을 반환한다."}}</script>
+<script>
+(function(){
+'use strict';
+var D=JSON.parse(document.getElementById('data').textContent);
+var LS='galbi-start-checklist-v1';
+['https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css','https://cdn.jsdelivr.net/npm/@fontsource/gowun-batang@5/index.css','https://cdn.jsdelivr.net/npm/@fontsource/gowun-batang@5/700.css'].forEach(function(u){var l=document.createElement('link');l.rel='stylesheet';l.href=u;document.head.appendChild(l)});
+var S={c:{},f:{},s:{},x:{},ts:0,bk:0}, ui={hide:{},filter:'핵심',ios:0};
+try{var u0=JSON.parse(localStorage.getItem(LS+'-ui')||'{}');if(u0&&u0.hide&&typeof u0.hide==='object')ui.hide=u0.hide;if(u0&&u0.ios)ui.ios=1}catch(e){}
+function saveUi(){try{localStorage.setItem(LS+'-ui',JSON.stringify({hide:ui.hide,ios:ui.ios}))}catch(e){}}
+var UA=navigator.userAgent||'',isIOS=/iPhone|iPad|iPod/i.test(UA),isAnd=/Android/i.test(UA),inKakao=/KAKAOTALK/i.test(UA),inApp=inKakao||/NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(UA);
+var standalone=false;try{standalone=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches)}catch(e){}
+var $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+function num(v){var n=parseFloat(String(v==null?'':v).replace(/,/g,''));return isFinite(n)?n:null}
+function fmt(n){return (Math.round(n)).toLocaleString('ko-KR')}
+function won(man){ if(man==null)return '-'; var a=Math.abs(man), s=man<0?'-':''; if(a>=10000){var e=Math.floor(a/10000), r=Math.round(a%10000); return s+e+'억'+(r?' '+fmt(r)+'만원':'원')} return s+fmt(a)+'만원'}
+
+/* ---------- 저장 ---------- */
+var cloud={db:null,ref:null,ok:false,writing:false,dirty:false};
+var canStore=(function(){try{var k=LS+'-t';localStorage.setItem(k,'1');var ok=localStorage.getItem(k)==='1';localStorage.removeItem(k);return ok}catch(e){return false}})();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}catch(e){}
+function clean(j){if(!j||typeof j!=='object'||Array.isArray(j))return null;var o={c:{},f:{},s:{},x:{},ts:0,bk:0};
+  ['c','s','x'].forEach(function(k){var v=j[k];if(v&&typeof v==='object'&&!Array.isArray(v))Object.keys(v).forEach(function(i){if(v[i])o[k][i]=1})});
+  if(j.f&&typeof j.f==='object'&&!Array.isArray(j.f))Object.keys(j.f).forEach(function(i){var v=j.f[i];if(typeof v==='number')v=String(v);if(typeof v!=='string')return;if(/^d_/.test(i)&&v&&!pd(v))return;o.f[i]=v.slice(0,6000)});
+  o.ts=+j.ts||0;o.bk=+j.bk||0;return o}
+function setState(o){S.c=o.c;S.f=o.f;S.s=o.s;S.x=o.x;S.ts=o.ts;S.bk=o.bk}
+function loadLocal(){try{var o=clean(JSON.parse(localStorage.getItem(LS)||'null'));if(o)setState(o)}catch(e){}}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(S));canStore=true;return true}catch(e){canStore=false;return false}}
+function keepPrev(){if(!Object.keys(S.c).length&&!Object.keys(S.f).length&&!Object.keys(S.s).length)return;try{localStorage.setItem(LS+'-prev',JSON.stringify(S))}catch(e){}}
+function hasPrev(){try{return !!localStorage.getItem(LS+'-prev')}catch(e){return false}}
+var saveTimer=null;
+function setSave(txt,busy){var el=$('#save');el.classList.toggle('busy',!!busy);$('#saveT').textContent=txt}
+function hm(ts){var d=new Date(ts);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function paintBanner(){var ok=cloud.ok||canStore;var b=$('#nosave');if(b)b.hidden=ok;$('#save').classList.toggle('bad',!ok);return ok}
+function stamp(ts){var d=new Date(ts),t=new Date();return d.toDateString()===t.toDateString()?'오늘 '+hm(ts):(d.getMonth()+1)+'. '+d.getDate()+'.'}
+function saved(){if(!paintBanner()){setSave('저장 안 됨',false);return}setSave(S.ts?(cloud.ok?'계정에 저장 · ':'저장 · ')+stamp(S.ts):'자동 저장',false)}
+function save(){S.ts=Date.now();saveLocal();setSave('저장 중',true);clearTimeout(saveTimer);saveTimer=setTimeout(function(){pushCloud();if(!cloud.ok)saved()},500)}
+function pushCloud(){if(!cloud.ok||!cloud.ref)return;if(cloud.writing){cloud.dirty=true;return}cloud.writing=true;cloud.dirty=false;
+  cloud.ref.set({c:S.c,f:S.f,s:S.s,x:S.x,ts:S.ts,bk:S.bk}).then(function(){cloud.writing=false;if(cloud.dirty)pushCloud();else saved()},function(){cloud.writing=false;cloud.ok=false;saved()})}
+function initCloud(){if(!(window.claude&&typeof window.claude.use==='function'))return;
+  Promise.all([window.claude.use('db'),window.claude.use('user')]).then(function(r){var db=r[0],user=r[1];if(!db||!user)return;
+    return user.id().then(function(id){if(!id)return;cloud.db=db;cloud.ref=db.doc('data/users/'+id+'/main');
+      return cloud.ref.get().then(function(snap){var d=clean(snap.exists?snap.data():null);cloud.ok=true;
+        if(d&&d.ts>(S.ts||0)){setState(d);saveLocal();route(true,cur);toast('다른 기기에서 저장한 내용을 불러왔어요')}
+        else if(S.ts){pushCloud()}
+        saved();if(cur==='home')route(true,cur)})})}).catch(function(){cloud.ok=false})}
+
+/* ---------- 진행률 ---------- */
+function items(st){var a=[];st.groups.forEach(function(g){g.items.forEach(function(i){a.push(i)})});return a}
+function prog(st){var a=items(st),d=a.filter(function(i){return S.c[i.id]}).length;return {done:d,total:a.length,pct:a.length?Math.round(d/a.length*100):0}}
+function isPost(i){return !!(i.due&&i.due.a==='o'&&i.due.o>=0)}
+function progSet(post){var d=0,t=0;D.stages.forEach(function(s){items(s).forEach(function(i){if(isPost(i)!==post)return;t++;if(S.c[i.id])d++})});return {done:d,total:t,pct:t?Math.round(d/t*100):0}}
+function progAll(){return progSet(false)}
+function progPost(){return progSet(true)}
+function findItem(id){var r=null;D.stages.forEach(function(s){items(s).forEach(function(i){if(i.id===id)r={st:s,it:i}})});return r}
+function pending(only){var a=[];(only?[only]:D.stages).forEach(function(s){items(s).forEach(function(i){if(!S.c[i.id])a.push({st:s,it:i})})});
+  a.forEach(function(x,i){x.d=dueOf(x.it);x.o=i});a.sort(function(p,q){return (p.d?p.d.getTime():9e15)-(q.d?q.d.getTime():9e15)||p.o-q.o});return a}
+function nextItem(only){return pending(only)[0]||null}
+function nowList(){var t=today(),o=anchorDate('o'),early=!!(o&&diff(o)>14);var a=pending().filter(function(x){return !(early&&isPost(x.it))});
+  a.forEach(function(x){var n=x.d?Math.round((x.d.getTime()-t.getTime())/864e5):1;x.k=(n===0&&x.it.must)?0:(n<0?(x.it.must?1:2):3)});a.sort(function(p,q){return p.k-q.k||(p.d?p.d.getTime():9e15)-(q.d?q.d.getTime():9e15)||p.o-q.o});return a}
+function overdue(only){var t=today();return pending(only).filter(function(x){return x.d&&x.d<t})}
+function tdRow(x,first){return '<button class="td'+(first?' first':'')+'" data-go="'+x.st.hash+'" data-it="'+x.it.id+'"><span><span class="s">'+esc(x.st.name)+'</span><br><span class="t">'+esc(x.it.t)+'</span>'+dueHTML(x.it)+'</span><span class="go">하러 가기</span></button>'}
+var WARN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 17h.01M10.3 3.9L2.5 17.5a2 2 0 001.7 3h15.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>';
+function alertHTML(od){if(!od.length)return '';var tri=od.length>=2?'<button class="btn ghost" data-act="triage">끝낸 일 한 번에 체크</button>':'';
+  return '<div class="card alert"><div class="ah">'+WARN+'<span class="at">날짜가 지난 일 '+od.length+'개</span></div><p>이미 끝낸 일은 체크만 하면 돼요. 날짜가 바뀌었으면 맨 아래에서 고치세요. 기한이 따라 움직여요.</p>'
+   +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-focus="'+od[0].it.id+'">가장 오래된 일로 가기</button>'+tri+'</div></div>'}
+var shown={};
+function countTo(el,to,suffix){var from=shown[el.id]||0;shown[el.id]=to;if(matchMedia('(prefers-reduced-motion: reduce)').matches||from===to){el.textContent=to+suffix;return}
+  var t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e)+suffix;if(k<1)requestAnimationFrame(step)})(t0)}
+function paintTop(){var p=progAll();var pc=$('#chips .chip[data-h="plan"]');if(pc){var n0=overdue().length;pc.innerHTML='일정'+(n0?' <b class="od">'+n0+'</b>':'');pc.setAttribute('aria-label',n0?'일정, 날짜 지난 일 '+n0+'개':'일정')}$('#allBar span').style.width=p.pct+'%';$('#allBar').setAttribute('aria-valuenow',p.pct);$('#allBar').classList.toggle('full',p.pct===100);countTo($('#allPct'),p.pct,'%');
+  $$('#chips .chip').forEach(function(c){var st=D.stages.filter(function(s){return s.hash===c.dataset.h})[0];if(!st)return;var q=prog(st),b=c.querySelector('b');b.textContent=q.pct===100?'✓':q.pct+'%';b.hidden=q.pct===0;c.setAttribute('aria-label',st.name+' '+q.pct+'%');c.classList.toggle('full',q.pct===100)})}
+
+/* ---------- 날짜 ---------- */
+var HOL={};D.holidays.forEach(function(h){HOL[h]=1});
+var WD=['일','월','화','수','목','금','토'];
+var EX=[{hash:'plan',name:'일정',short:'일정'},{hash:'note',name:'예산과 메모',short:'예산·메모',sub:'들어가는 돈과 적어 둘 것',mark:'✎'},{hash:'support',name:'받을 수 있는 지원',short:'지원',sub:'송파구, 서울시, 정부, 세금, 고용',mark:'₩'},{hash:'building',name:'이 건물 서류 분석',short:'건물',sub:'등기부와 건축물대장에서 본 것',mark:'i'}];
+function pd(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return null;var d=new Date(+m[1],+m[2]-1,+m[3]);return (d.getMonth()===+m[2]-1&&d.getDate()===+m[3])?d:null}
+function subOf(a){return F(a.f)===D.defaults[a.f]?a.sub:''}
+function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function addD(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x}
+function isOff(d){var w=d.getDay();return w===0||w===6||!!HOL[ymd(d)]}
+function today(){var t=new Date();t.setHours(0,0,0,0);return t}
+function diff(d){return Math.round((d.getTime()-today().getTime())/864e5)}
+function ddTxt(n){return n===0?'오늘':(n>0?'D-'+n:'D+'+(-n))}
+function md(d){return (d.getMonth()+1)+'. '+d.getDate()+'. ('+WD[d.getDay()]+')'}
+function anchorDate(k){var a=D.anchors.filter(function(x){return x.k===k})[0];return a?pd(F(a.f)):null}
+function dueOf(it){if(!it.due)return null;var b=anchorDate(it.due.a);if(!b)return null;var d=addD(b,it.due.o);if(it.due.biz){var g=0;while(isOff(d)&&g++<14)d=addD(d,-1)}return d}
+function dueHTML(it){var d=dueOf(it);if(!d)return '';var n=diff(d);return '<div class="due'+(n<0?' over':(n<=3?' soon':''))+'">'+md(d)+'까지 · '+(n<0?(-n)+'일 지남':ddTxt(n))+'</div>'}
+function anchorAt(a){var d=pd(F(a.f));if(!d)return null;if(a.time&&subOf(a)){var t=a.time.split(':');d.setHours(+t[0],+t[1],0,0)}return d}
+function nextAnchor(){var now=Date.now(),r=null;D.anchors.forEach(function(a){var d=anchorAt(a);if(d&&!r&&d.getTime()+(a.time&&subOf(a)?0:864e5)>now)r=a});return r}
+function ddHTML(skip){var list=D.anchors.filter(function(a){return a.k!==skip});return '<div class="dd3'+(list.length===2?' two':'')+'">'+list.map(function(a){var d=pd(F(a.f));if(!d)return '';var n=diff(d);return '<button class="ddc'+(n<0?' past':(n<=7?' near':''))+'" data-go="plan" aria-label="'+esc(a.name)+' '+(n<0?'지남':ddTxt(n))+', 일정 보기"><div class="k">'+esc(a.name)+'</div><div class="n">'+(n<0?'지남':ddTxt(n))+'</div><div class="w">'+md(d)+(subOf(a)?'<br>'+esc(subOf(a)):'')+'</div></button>'}).join('')+'</div>'}
+function clockHTML(){var a=nextAnchor();if(!a)return ddHTML();var d=pd(F(a.f));
+  return '<div class="card clk"><div class="k">'+esc(a.name)+'까지 · '+md(d)+' '+esc(subOf(a))+'</div><div class="d">'+ddTxt(diff(d))+'</div><div class="bx" aria-hidden="true"><span><b id="clD">0</b>일</span><span><b id="clH">0</b>시간</span><span><b id="clM">0</b>분</span><span><b id="clS">0</b>초</span></div><div class="s" id="clN"></div></div>'+ddHTML(a.k)}
+function tick(){var el=$('#clD');if(!el)return;var a=nextAnchor();if(!a)return;var t=Math.max(0,anchorAt(a).getTime()-Date.now()),sec=Math.floor(t/1000);
+  var bx=$('.clk .bx');if(bx)bx.hidden=t===0;
+  el.textContent=Math.floor(sec/86400);$('#clH').textContent=Math.floor(sec%86400/3600);$('#clM').textContent=Math.floor(sec%3600/60);$('#clS').textContent=sec%60;
+  var n=$('#clN');if(n&&!n.dataset.k){n.dataset.k=1;var ad=pd(F(a.f)),p=pending().filter(function(x){return x.d&&x.d<=ad}).length;n.textContent=(t===0?'오늘입니다. ':'')+(p?'그날까지 끝낼 일이 '+p+'개 남았습니다.':'그날까지 할 일을 모두 끝냈습니다.')}}
+setInterval(tick,1000);
+
+/* ---------- 계산 ---------- */
+function F(id){var v=S.f[id];if(v===undefined||v===''){var d=D.defaults[id];return d===undefined?'':d}return v}
+var CALC={
+ hwansan:function(){var dep=num(F('deposit')),rent=num(F('rent'));if(dep==null||rent==null)return null;var h=dep+rent*100;return {cls:h<=90000?'good':'bad',html:'환산보증금 <b>'+won(h)+'</b>. '+(h<=90000?'서울 기준 9억원 이하라 상가임대차보호법이 전부 적용됩니다.':'9억원을 넘어 인상 5% 상한과 우선변제가 적용되지 않습니다.')+(h<=6500?' 최우선변제 대상입니다.':'')}},
+ safe:function(){var m=num(F('mortgage')),pr=num(F('prior'))||0,dep=num(F('deposit')),val=num(F('value'));if(m==null||dep==null)return null;var sum=m+pr+dep;if(val==null||!val)return {cls:'',html:'내 앞에 걸린 돈과 내 보증금 합계 <b>'+won(sum)+'</b>. 건물 시세를 넣으면 비율이 나옵니다.'};var r=Math.round(sum/val*100);return {cls:r>70?'bad':'good',html:'시세 대비 <b>'+r+'%</b> ('+won(sum)+' ÷ '+won(val)+'). '+(r>70?'70%를 넘습니다. 보증금을 낮추거나 다시 생각하세요.':'70% 이하입니다.')}},
+ bep:function(){var fx=num(F('fixed')),vr=num(F('varrate')),pp=num(F('perperson')),dy=num(F('days'));if(fx==null||vr==null||vr>=100)return null;var be=fx/(1-vr/100);var h='손익분기 월 매출 <b>'+won(be)+'</b>.';if(dy){h+=' 하루 <b>'+won(be/dy)+'</b>.';if(pp){h+=' 하루 손님 <b>'+fmt(be*10000/dy/pp)+'명</b>이 필요합니다.'}}var rent=num(F('rent'));if(rent&&be){var rr=Math.round(rent/be*100);h+=' 이때 월세 비중은 '+rr+'%입니다.'}return {cls:'',html:h}},
+ fee:function(){var dep=num(F('deposit')),rent=num(F('rent'));if(dep==null||rent==null)return null;var base=dep+rent*100;if(base<5000)base=dep+rent*70;var fee=base*0.009;return {cls:'',html:'중개보수 상한 <b>'+won(fee)+'</b> (거래금액 '+won(base)+' × 0.9%, 부가세 별도). 이 안에서 협의합니다.'}},
+ renew:function(){var e=F('d_expire');if(!e)return null;var d=new Date(e+'T00:00:00');if(isNaN(d))return null;var a=new Date(d),b=new Date(d);a.setMonth(a.getMonth()-6);b.setMonth(b.getMonth()-1);var f=function(x){return x.getFullYear()+'. '+(x.getMonth()+1)+'. '+x.getDate()+'.'};return {cls:'',html:'갱신 요구는 <b>'+f(a)+'</b>부터 <b>'+f(b)+'</b>까지 문자나 내용증명으로 보냅니다.'}},
+ balwarn:function(){var d=anchorDate('b');if(!d||!isOff(d))return null;return {cls:'bad',html:'잔금일 <b>'+md(d)+'</b>은 쉬는 날입니다. 은행 창구가 닫습니다. 이체 한도는 그 전 평일에 올리고, 사업자등록과 확정일자는 계약 직후 평일에 미리 끝내세요. 잔금일을 금요일로 잡으면 은행과 세무서가 모두 열려 있습니다.'}},
+ gap:function(){var b=anchorDate('b'),o=anchorDate('o');if(!b||!o||o<=b)return null;var n=0,d=addD(b,0);while(d<o){if(!isOff(d))n++;d=addD(d,1)}var tot=Math.round((o-b)/864e5);return {cls:n<10?'bad':'',html:'잔금일에서 오픈일까지 <b>'+tot+'일</b>, 잔금일을 넣어 평일은 <b>'+n+'일</b>입니다. 공사, 검사, 영업신고를 이 안에 끝내야 합니다.'+(n<10?' 공사 기간으로는 부족합니다. 잔금일을 앞당기세요.':'')}},
+ budget:function(){var t=0,n=0;D.budget.rows.forEach(function(r){var v=num(F(r.id));if(v!=null){t+=v;n++}});if(!n)return null;var rent=num(F('rent'));var h='적은 금액 합계 <b>'+won(t)+'</b>.';var op=num(F('bg_run'));if(rent&&(op==null||op<rent*3))h+=' 운영 자금은 월세 포함 고정비 3~6개월 치를 따로 두세요.';return {cls:'',html:h}},
+ quote:function(){var v=['q_a','q_b','q_c'].map(function(k){return num(F(k))}).filter(function(x){return x!=null&&x>0});if(v.length<2)return null;var mn=Math.min.apply(null,v),mx=Math.max.apply(null,v);return {cls:'',html:'최저 <b>'+won(mn)+'</b>, 최고 <b>'+won(mx)+'</b>, 차이 <b>'+won(mx-mn)+'</b>. 싼 견적은 빠진 공사가 없는지 먼저 봅니다.'}}
+};
+function paintCalcs(root){$$('[data-calc]',root||document).forEach(function(el){var r=CALC[el.dataset.calc]&&CALC[el.dataset.calc]();if(!r){el.hidden=true;return}el.hidden=false;el.className='calc '+(r.cls||'');el.innerHTML=r.html})}
+function dday(v){if(!v)return '';var d=new Date(v+'T00:00:00');if(isNaN(d))return '';var t=new Date();t.setHours(0,0,0,0);var n=Math.round((d-t)/864e5);return n===0?'오늘':(n>0?'D-'+n:'D+'+(-n))}
+
+/* ---------- 그리기 ---------- */
+function fieldHTML(f){var v=F(f.id),id='f-'+f.id+'-'+(fieldHTML.n=(fieldHTML.n||0)+1);
+  if(f.type==='text')return '<div class="fld" style="grid-column:1/-1"><label for="'+id+'">'+esc(f.label)+'</label><div class="in"><textarea id="'+id+'" data-f="'+f.id+'" rows="2" placeholder="'+esc(f.ph||' ')+'">'+esc(v)+'</textarea></div></div>';
+  if(f.type==='date')return '<div class="fld"><label for="'+id+'">'+esc(f.label)+'</label><div class="in"><input id="'+id+'" type="date" data-f="'+f.id+'" value="'+esc(v)+'">'+(D.anchors.some(function(a){return a.f===f.id})?'':'<span class="dd" data-dd="'+f.id+'">'+dday(v)+'</span>')+'</div></div>';
+  return '<div class="fld"><label for="'+id+'">'+esc(f.label)+'</label><div class="in"><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" data-f="'+f.id+'" data-num="1"'+((f.unit||'만원')==='만원'?' data-man="1"':'')+' value="'+esc(v===''?'':fmtIn(v))+'" placeholder="'+esc(f.ph||' ')+'"><span class="u">'+esc(f.unit||'')+'</span></div></div>'}
+function fmtIn(v){var n=num(v);if(n==null)return '';var s=String(v).replace(/,/g,'');var p=s.split('.');return Number(p[0]).toLocaleString('ko-KR')+(p.length>1?'.'+p[1]:'')}
+var PH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a12 12 0 006 6l1.4-2 4 1.5v3a2 2 0 01-2.2 2A17 17 0 014.6 5.7a2 2 0 012-2.2z"/></svg>';
+function telHTML(tx){return esc(tx).replace(/\d[\d-]*\d/g,function(m){return /^(0\d{1,2}-\d{3,4}-\d{4}|1\d{3}-\d{4}|1\d{2})$/.test(m)?'<a class="tel" href="tel:'+m.replace(/-/g,'')+'" data-tel="'+m+'" aria-label="'+m+' 전화 걸기">'+PH+m+'</a>':m})}
+function termOf(it){var m=/"([^"]{20,})"/.exec(it.d||'');return m?m[1]:''}
+function itemHTML(it){var on=!!S.c[it.id],term=termOf(it);
+  var h='<article class="it'+(it.must?' must':'')+(on?' done':'')+'" id="it-'+it.id+'">'
+   +'<button class="ck" role="checkbox" aria-checked="'+on+'" aria-labelledby="t-'+it.id+'" data-ck="'+it.id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>'
+   +'<div class="bd"><span class="tt" id="t-'+it.id+'" data-ck="'+it.id+'"><span class="t">'+esc(it.t)+'</span>'+(it.must?'<span class="badge stop">안 되면 멈춤</span>':'')+'</span>';
+  h+=dueHTML(it);
+  if(it.who)h+='<div class="who">'+telHTML(it.who)+'</div>';
+  if(it.h)h+='<p class="hint">'+esc(it.h)+'</p>';
+  if(it.fields)h+='<div class="fields">'+it.fields.map(fieldHTML).join('')+'</div>';
+  if(it.calc)h+='<div class="calc" data-calc="'+it.calc+'" hidden></div>';
+  if(it.d||term)h+='<div class="acts2">'+(it.d?'<button class="more" aria-expanded="false" aria-controls="d-'+it.id+'">자세히<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>':'')+(term?'<button class="copyb" data-copy="'+it.id+'">'+(/^특약/.test(it.t)?'문구 복사':'물어볼 말 복사')+'</button>':'')+'</div>';
+  if(it.d)h+='<div class="fold" id="d-'+it.id+'"><div><div class="dt">'+esc(it.d)+'</div></div></div>';
+  return h+'</div></article>'}
+function tipHTML(x){var lab={r:'리스크',t:'꿀팁',s:'절약'}[x.k];return '<div class="tipc"><div class="h"><span class="tp '+x.k+'">'+lab+'</span>'+esc(x.t)+'</div><div class="d">'+esc(x.d)+'</div></div>'}
+function gateHTML(){var c=anchorDate('c');if(!c||diff(c)<0)return '';var st=D.stages[0],ms=items(st).filter(function(i){return i.must}),left=ms.filter(function(i){return !S.c[i.id]});if(!ms.length)return '';
+  if(!left.length)return '<button class="slim ok gate" data-go="contract"><span>계약 전 필수 확인 '+ms.length+'개를 모두 끝냈어요</span><em>계약 단계 보기</em></button>';
+  return '<button class="slim gate" data-go="'+st.hash+'" data-it="'+left[0].id+'"><span>도장은 필수 확인 '+ms.length+'개를 끝낸 뒤에 · '+left.length+'개 남음</span><em>확인하기</em></button>'}
+function backupHTML(){if(cloud.ok||!canStore)return '';var n=Object.keys(S.c).length;
+  if(isIOS&&!standalone&&!inApp&&!ui.ios&&n>=1)return '<div class="card tip2" style="margin-top:12px"><b>아이폰은 7일 넘게 안 열면 체크가 지워질 수 있어요.</b> 공유 버튼에서 홈 화면에 추가를 눌러 아이콘을 만들고, 앞으로는 그 아이콘으로 여세요. 지금 체크한 내용은 아이콘으로 넘어가지 않을 수 있어요. 백업 코드를 복사한 뒤 아이콘에서 붙여 넣으세요.<div class="acts"><button class="btn" data-act="copy">백업 코드 복사</button><button class="btn ghost" data-act="iosok">알겠어요</button></div></div>';
+  if(n<5)return '';var days=S.bk?Math.floor((Date.now()-S.bk)/864e5):-1;if(days>=0&&days<7)return '';
+  return '<div class="card tip2" style="margin-top:12px"><b>'+(days<0?'아직 백업한 적이 없어요.':'백업한 지 '+days+'일 지났어요.')+'</b> 브라우저 기록을 지우거나 휴대폰을 바꾸면 체크가 사라져요. 백업 코드를 복사해 카카오톡 나에게 보내기에 붙여 두세요.<div class="acts"><button class="btn" data-act="copy">백업 코드 복사</button></div></div>'}
+function heroTxt(p,pp){var o=anchorDate('o'),n=o?diff(o):null,c=anchorDate('c');
+  if(n!=null&&n<0)return {h:'영업 '+(-n)+'일째',s:'오픈한 뒤 할 일 '+pp.total+'개 가운데 '+pp.done+'개 끝냈어요'};
+  var s=p.total+'개 가운데 '+p.done+'개 끝냈어요';
+  if(p.pct===100)return {h:'오픈 준비 끝',s:p.total+'개를 모두 끝냈어요'};
+  var dr=dayRows();if(dr)return {h:dr.k==='c'?(dr.rows.length?'오늘 계약':'계약을 마쳤어요'):(dr.rows.length?'오늘 잔금':'잔금을 마쳤어요'),s:s};
+  return {h:n==null?'하나씩 체크해 보세요':(n===0?'오늘 오픈':'오픈까지 D-'+n),s:s}}
+function dayRows(){var c=anchorDate('c'),b=anchorDate('b'),k=(c&&diff(c)===0)?'c':((b&&diff(b)===0)?'b':'');if(!k)return null;var t=today(),rows=[];
+  D.stages.forEach(function(s){if(k==='c'?(s.hash!=='before'&&s.hash!=='contract'):s.hash!=='contract')return;items(s).forEach(function(i){var d=dueOf(i);if(d&&d<=t&&!S.c[i.id])rows.push({st:s,it:i,d:d})})});
+  if(k==='b')rows.sort(function(p,q){return q.d.getTime()-p.d.getTime()});
+  return {k:k,rows:rows}}
+function dayNext(k){return pending().filter(function(x){return k==='c'?!!(x.it.due&&x.it.due.a==='c'&&x.it.due.o>0):x.st.hash==='build'})[0]||null}
+function dayHTML(){var dr=dayRows();if(!dr)return '';var rows=dr.rows,c=dr.k==='c';
+  var h='<div class="card dayc"><h2>'+(rows.length?(c?'도장 찍기 전 ':'오늘 잔금일에 ')+rows.length+'개 남았어요':'확인을 모두 끝냈어요')+(rows.length?'<small>누르면 바로 체크</small>':'')+'</h2>';
+  if(c&&D.terms)h+='<div style="margin:0 0 10px;display:grid"><button class="btn" data-act="terms">특약 문안 크게 보기</button></div>';
+  if(!c&&rows.length)h+='<p class="dn">돈을 보내기 전에 등기부와 계좌를 확인해요. 보낸 뒤에는 열쇠를 받고 사진을 찍어요.</p>';
+  h+='<div class="pg">'+rows.map(planRow).join('')+'</div>';
+  if(!rows.length){var nx=dayNext(dr.k);if(nx)h+='<div class="nx2"><div class="s">다음 할 일'+(nx.it.id==='b18'?' · 오늘 오후에 세무서에 가면 가장 좋아요':'')+'</div><div class="t">'+esc(nx.it.t)+'</div><button class="btn" data-go="'+nx.st.hash+'" data-it="'+nx.it.id+'">지금 하기</button></div>'}
+  return h+'</div>'}
+function viewHome(){var p=progAll(),pp=progPost(),od=overdue(),nl=nowList(),C=2*Math.PI*46,okS=cloud.ok||canStore,o=anchorDate('o'),after=!!(o&&diff(o)<0),rr=p,ht=heroTxt(p,pp),day=dayHTML();
+  var h='<section class="view"><div class="card hero"><div class="ring'+(rr.pct===100?' full':'')+'"><svg viewBox="0 0 108 108"><circle class="tr" cx="54" cy="54" r="46"/><circle class="fg" cx="54" cy="54" r="46" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+C.toFixed(1)+'" id="ringFg"/></svg><div class="num"><div><b id="ringN">0%</b><span>'+(after?'오픈 준비':'오픈까지')+'</span></div></div></div>'
+   +'<div class="txt"><h1>'+ht.h+'</h1><p>'+ht.s+(okS?'':'. 지금은 저장이 안 되는 브라우저예요.')+'</p></div></div>';
+  if(day)h+=day;else{h+=gateHTML();
+    if(nl.length){var x=nl[0];h+='<div class="card nowc"><div class="s">지금 할 일 · '+esc(x.st.name)+'</div><div class="t">'+esc(x.it.t)+'</div>'+dueHTML(x.it)+'<button class="btn" data-go="'+x.st.hash+'" data-it="'+x.it.id+'">지금 하기</button>'+(nl.length>1?'<div class="nx">그다음: '+nl.slice(1,3).map(function(y){return esc(y.it.t)}).join(' · ')+'</div>':'')+'</div>'}}
+  if(od.length)h+='<button class="slim wn" data-act="triage"><span>날짜가 지난 일 '+od.length+'개</span><em>끝낸 일 한 번에 체크</em></button>';
+  h+=ddHTML()+'<div style="margin-top:8px"><button class="btn ghost" data-go="plan" style="width:100%">일정 전체 보기</button></div>'+backupHTML();
+  h+='<h2>단계별 진행률</h2><div class="stages">'+D.stages.map(function(s,i){var q=prog(s);return '<button class="card st'+(q.pct===100?' full':'')+'" data-go="'+s.hash+'"><span class="no">'+(q.pct===100?'✓':(i+1))+'</span><span><span class="nm">'+esc(s.name)+'</span><br><span class="ds">'+esc(s.sub)+' · '+q.done+' / '+q.total+(overdue(s).length?'<span class="odt"> · 지남 '+overdue(s).length+'</span>':'')+'</span></span><span class="pc">'+q.pct+'%</span><span class="bar'+(q.pct===100?' full':'')+'"><span style="width:'+q.pct+'%"></span></span></button>'}).join('')+'</div>';
+  var mk=D.support.items.filter(function(x){return S.s[x.id]}).length;
+  h+='<h2>더 보기</h2><div class="stages">'+EX.slice(1).map(function(x){return '<button class="card st" data-go="'+x.hash+'"><span class="no">'+esc(x.mark)+'</span><span><span class="nm">'+esc(x.name)+'</span><br><span class="ds">'+esc(x.sub)+(x.hash==='support'&&mk?' · 담은 것 '+mk+'개':'')+'</span></span><span class="pc"></span></button>'}).join('')+'</div>';
+  h+='<p class="note">'+esc(D.meta.note)+'</p><p class="sig">WM</p></section>';
+  $('#main').innerHTML=h;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){var fg=$('#ringFg');if(fg)fg.style.strokeDashoffset=(C*(1-rr.pct/100)).toFixed(1)})});shown.ringN=0;countTo($('#ringN'),rr.pct,'%')}
+function planRow(x){var it=x.it,on=!!S.c[it.id];return '<article class="it pr'+(it.must?' must':'')+(on?' done':'')+'" id="it-'+it.id+'">'
+   +'<button class="ck" role="checkbox" aria-checked="'+on+'" aria-labelledby="t-'+it.id+'" data-ck="'+it.id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>'
+   +'<span class="tt" id="t-'+it.id+'" data-ck="'+it.id+'"><span class="t">'+esc(it.t)+'</span>'+(it.must?'<span class="badge stop">안 되면 멈춤</span>':'')+'</span>'
+   +'<button class="gt" data-go="'+x.st.hash+'" data-it="'+it.id+'" aria-label="'+esc(x.st.name)+' 단계에서 자세히 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></article>'}
+function markGroups(){$$('.pg').forEach(function(g){var a=$$('.it',g),ad=a.length>0&&a.every(function(e){return e.classList.contains('done')});g.classList.toggle('alldone',ad);
+    var pdy=g.previousElementSibling;if(pdy&&pdy.classList.contains('pday')&&a.length){pdy.classList.toggle('fin',ad);pdy.textContent=pdy.dataset.d+' · '+(ad?'끝냄':pdy.dataset.s)}});
+  $$('details.ph').forEach(function(dt){var a=$$('.it',dt),dn=a.filter(function(e){return e.classList.contains('done')}).length;var c=$('.pc2',dt);if(c)c.textContent=dn+' / '+a.length;dt.classList.toggle('fin',a.length>0&&dn===a.length);
+    var sb=$('[data-showdone]',dt);if(sb)sb.hidden=dn===0})}
+function viewPlan(){var hide=!!ui.hide.plan,rows=[];
+  D.stages.forEach(function(s){items(s).forEach(function(i){var d=dueOf(i);if(d)rows.push({d:d,st:s,it:i})})});
+  D.notes.forEach(function(n){var d=n.date?pd(n.date):(anchorDate(n.a)?addD(anchorDate(n.a),n.o):null);if(d)rows.push({d:d,note:n})});
+  rows.forEach(function(r,i){r.o=i});rows.sort(function(p,q){return p.d-q.d||(p.note?0:1)-(q.note?0:1)||p.o-q.o});
+  var c=anchorDate('c'),b=anchorDate('b'),o=anchorDate('o'),t0=today();
+  var secs=[{t:'계약일까지',end:c},{t:'잔금일까지',end:b},{t:'오픈일까지',end:o},{t:'오픈한 뒤',end:null}];
+  secs.forEach(function(x){x.rows=[]});
+  rows.forEach(function(r){for(var i=0;i<secs.length;i++){if(!secs[i].end||r.d<=secs[i].end){secs[i].rows.push(r);break}}});
+  var nowI=secs.length-1;for(var i=0;i<secs.length;i++){if(secs[i].end&&secs[i].end>=t0){nowI=i;break}}
+  var all=rows.filter(function(r){return r.it}),dn=all.filter(function(r){return S.c[r.it.id]}).length;
+  var h='<section class="view'+(hide?' hide-done':'')+'" id="sv"><div class="card shead"><h1>일정</h1><p class="sub">세 날짜에서 거꾸로 센 기한이에요. 주말과 공휴일은 앞 평일로 당겼어요. 화살표를 누르면 자세한 설명으로 가요.</p>'
+   +'<div class="tools"><button class="tog" id="hideB" aria-pressed="'+hide+'"><i></i>남은 것만 보기</button><span class="cnt" id="plCnt">오픈까지 '+progAll().done+' / '+progAll().total+'</span></div></div>'+alertHTML(overdue())+ddHTML()
+   +'<div class="card" style="margin-top:12px;padding:12px 14px"><div class="calc" data-calc="gap" hidden style="margin-top:0"></div><div class="calc" data-calc="balwarn" hidden></div></div>';
+  secs.forEach(function(sx,si){if(!sx.rows.length)return;var its=sx.rows.filter(function(r){return r.it});
+    var hasOd=its.some(function(r){return !S.c[r.it.id]&&r.d<t0});var past=!!(sx.end&&sx.end<t0);h+='<details class="ph'+(si===nowI?' now':'')+(past?' past':'')+'"'+(si===nowI||hasOd?' open':'')+'><summary><span class="dot"></span><span>'+esc(sx.t)+(sx.end?' <span class="pe">'+md(sx.end)+'</span>':'')+'</span>'+(si===nowI?'<span class="nowb">지금</span>':'')+'<span class="pc2">0 / '+its.length+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>';
+    var last='';sx.rows.forEach(function(r){var key=ymd(r.d);if(key!==last){if(last)h+='</div>';var n=diff(r.d);var stx=(n<0?(-n)+'일 지남':ddTxt(n));h+='<div class="pday'+(n<0?' over':(n<=3?' soon':''))+'" data-d="'+md(r.d)+'" data-s="'+stx+'">'+md(r.d)+' · '+stx+'</div><div class="pg">';last=key}
+      h+=r.note?'<div class="hol"><b>'+esc(r.note.t)+'</b><p>'+esc(r.note.d)+'</p></div>':planRow(r)});
+    if(last)h+='</div>';if(past)h+='<button class="lnk" data-showdone="1">끝낸 것 보기</button>';h+='</details>'});
+  h+='<h2>날짜 바꾸기<small>바꾸면 기한이 따라 움직입니다</small></h2><div class="card"><div class="dates" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">'+D.home.dates.map(fieldHTML).join('')+'</div></div>';
+  $('#main').innerHTML=h+'<p class="note">'+esc(D.meta.note)+'</p></section>';markGroups()}
+function viewNote(){var b=D.budget;
+  var h='<section class="view"><div class="card shead"><h1>예산과 메모</h1><p class="sub">'+esc(b.lead)+'</p></div>'
+   +'<h2>내 조건<small>바꾸면 계산이 따라 바뀌어요</small></h2><div class="card"><div class="dates">'+D.home.cond.map(fieldHTML).join('')+'</div><div style="padding:0 14px 14px"><div class="calc" data-calc="hwansan" hidden></div><div class="calc" data-calc="fee" hidden></div></div></div>'
+   +'<h2>창업 예산<small>만원 단위로 적어요</small></h2><div class="card bgt"><div class="fields">'+b.rows.map(fieldHTML).join('')+'</div><div class="calc" data-calc="budget" hidden></div><div style="margin-top:10px"><button class="btn ghost" data-act="copybudget">표 복사 (카톡·엑셀용)</button></div></div>'
+   +'<h2>메모장<small>적는 대로 저장돼요</small></h2><div class="card bgt memo"><div class="fields">'+fieldHTML({id:'memo',label:'전화로 들은 답, 견적, 다음에 물어볼 것',type:'text',ph:'예) 12/8 구청 위생과 ○○○ 주무관: 1층 영업신고 가능'})+'</div></div>'
+   +'<h2>저장은 이렇게 돼요</h2><div class="card tip2"><b>늘 같은 브라우저에서 여세요.</b> 체크와 입력은 지금 쓰는 기기의 브라우저에 자동으로 저장돼요. 카카오톡 안에서 열면 따로 저장되니 사파리나 크롬으로 여세요. 아이폰은 홈 화면에 추가한 아이콘으로 열어야 오래 남아요. 다른 기기나 함께 준비하는 사람과 맞추려면 메뉴에서 링크나 백업 코드를 보내세요.<div class="acts"><button class="btn" data-act="copy">백업 코드 복사</button><button class="btn ghost" data-act="paste">백업 코드 불러오기</button></div></div></section>';
+  $('#main').innerHTML=h}
+function viewStage(st){var q=prog(st),hide=!!ui.hide[st.hash];
+  var h='<section class="view'+(hide?' hide-done':'')+'" id="sv"><div class="card shead"><h1>'+esc(st.name)+'</h1><p class="sub">'+esc(st.lead)+'</p><div class="meta"><div class="bar" role="progressbar" aria-label="'+esc(st.name)+' 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+q.pct+'" id="stBar"><span style="width:'+q.pct+'%"></span></div><span class="cnt" id="stCnt">'+q.done+' / '+q.total+' · '+q.pct+'%</span></div>'
+   +'<div class="tools"><button class="tog" id="hideB" aria-pressed="'+hide+'"><i></i>남은 것만 보기</button>'+(st.hash==='contract'?'<button class="copyb" style="margin-top:0" data-act="terms">특약 문안 전체 보기</button>':'')+'</div></div><div class="card tip2 emptyok'+(q.pct===100?' on':'')+'" id="emptyok"><b>이 단계는 다 끝냈어요.</b> 끝낸 일을 다시 보려면 위 스위치를 끄세요.</div>';
+  st.groups.forEach(function(g){h+='<h2>'+esc(g.title)+(g.note?'<small>'+esc(g.note)+'</small>':'')+'</h2><div class="list">'+g.items.map(itemHTML).join('')+'</div>'});
+  if(st.info&&st.info.length)h+='<details class="fold2 tips"><summary>알아 두면 돈과 시간을 아끼는 것 '+st.info.length+'개</summary><div class="info">'+st.info.map(tipHTML).join('')+'</div></details>';
+  var ix=D.stages.indexOf(st),nx=D.stages[ix+1];h+='<div class="nextst"><button class="btn ghost" data-go="'+(nx?nx.hash:'home')+'">'+(nx?'다음 단계: '+esc(nx.name):'홈으로')+'</button></div>';
+  $('#main').innerHTML=h+'</section>'}
+function viewSupport(){var cats=['핵심','전체'].concat(D.support.cats),f=ui.filter;
+  var list=D.support.items.filter(function(x){return f==='전체'||(f==='핵심'?!!x.top:x.cat===f)});
+  var marked=D.support.items.filter(function(x){return S.s[x.id]}).length;
+  var h='<section class="view"><div class="card shead"><h1>받을 수 있는 지원</h1><p class="sub">'+esc(D.support.lead)+'</p><div class="meta"><span class="cnt" id="spCnt">신청하려고 담은 것 '+marked+'개</span></div></div><div class="filters" role="group" aria-label="분류">'+cats.map(function(c){return '<button class="fch" aria-pressed="'+(c===f)+'" data-filter="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>';
+  var whens=D.support.whens;
+  whens.forEach(function(w){var sub=list.filter(function(x){return x.when===w});if(!sub.length)return;h+='<h2>'+esc(w)+'</h2><div class="list">'+sub.map(function(x){return '<div class="sp"><div><div class="nm">'+esc(x.t)+'</div><div class="d">'+esc(x.d)+'</div><div class="meta"><span class="pill org">'+esc(x.cat)+'</span>'+(x.amt?'<span class="pill amt">'+esc(x.amt)+'</span>':'')+'</div>'+(x.where?'<div class="who">'+telHTML(x.where)+'</div>':'')+'</div><button class="mark" aria-pressed="'+(!!S.s[x.id])+'" data-mark="'+x.id+'">'+(S.s[x.id]?'담음':'담기')+'</button></div>'}).join('')+'</div>'});
+  h+='<h2>신청해도 안 되는 것<small>헛걸음 줄이기</small></h2><div class="card nol">'+D.support.no.map(function(x){return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join('')+'</div>';
+  h+='<p class="note">'+esc(D.support.note)+'</p><details class="fold2"><summary>기준과 출처 '+D.sources.length+'곳</summary><div class="card src">'+D.sources.map(function(x){return '<a href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer">'+esc(x[0])+'</a>'}).join('')+'</div></details></section>';$('#main').innerHTML=h}
+function viewBuilding(){var b=D.building;
+  var h='<section class="view"><div class="card shead"><h1>'+esc(b.title)+'</h1><p class="sub">'+esc(b.lead)+'</p></div><h2>한눈에</h2><div class="verd">'+b.verdicts.map(function(v){return '<div class="vd '+v.k+'"><b>'+esc(v.t)+'</b><p>'+esc(v.d)+'</p></div>'}).join('')+'</div>'
+   +'<h2>등기부에서 본 것</h2><div class="card"><dl class="kv">'+b.facts.map(function(x){return '<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join('')+'</dl></div>'
+   +'<h2>계약 전에 전화할 곳</h2><div class="calls">'+b.calls.map(function(c){return '<div class="card call"><b>'+esc(c.t)+'</b><p>'+esc(c.d)+'</p>'+(c.tel?'<div class="who">'+telHTML(c.tel)+'</div>':'')+'</div>'}).join('')+'</div>'
+   +'<h2>이 건물이라서 조심할 것</h2><div class="info">'+b.risks.map(tipHTML).join('')+'</div><p class="note">'+esc(b.note)+'</p></section>';$('#main').innerHTML=h}
+
+/* ---------- 이동 ---------- */
+function chipsHTML(){var h='<button class="chip" data-h="home">홈</button><button class="chip" data-h="plan">일정</button>';D.stages.forEach(function(s,i){h+='<button class="chip" data-h="'+s.hash+'">'+(i+1)+' '+esc(s.short)+' <b hidden>0%</b></button>'});$('#chips').innerHTML=h}
+var cur='home',pendFocus=null;
+function hashNow(){try{return (location.hash||'').replace('#','')}catch(e){return ''}}
+var scr={},byGo=false;
+function route(keep,forced){var h=forced||hashNow()||'home';var st=D.stages.filter(function(s){return s.hash===h})[0];var y=window.scrollY;var back=!byGo&&!keep&&!forced;byGo=false;if(!keep)scr[cur]=y;
+  if(st)viewStage(st);else if(h==='plan')viewPlan();else if(h==='note')viewNote();else if(h==='support')viewSupport();else if(h==='building')viewBuilding();else{h='home';viewHome()}
+  cur=h;document.body.dataset.v=h;$$('#chips .chip').forEach(function(c){var on=c.dataset.h===h;c.classList.toggle('on',on);if(on){c.setAttribute('aria-current','page');try{var bx=$('#chips');bx.scrollLeft=c.offsetLeft-bx.offsetLeft-(bx.clientWidth-c.offsetWidth)/2}catch(e){}}else c.removeAttribute('aria-current')});
+  try{var nm=st?st.name:((EX.filter(function(x){return x.hash===h})[0]||{}).name||'');document.title=(nm?nm+' · ':'')+D.meta.title}catch(e){}
+  paintTop();paintCalcs();paintFab();paintBanner();window.scrollTo(0,keep?y:(back?(scr[h]||0):0));
+  if(pendFocus){var id=pendFocus;pendFocus=null;setTimeout(function(){focusItem(id)},90)}}
+function go(h,itId){pendFocus=itId||null;byGo=true;var ok=false;try{if(hashNow()!==h){location.hash=h;ok=hashNow()===h}}catch(e){}if(!ok)route(false,h)}
+function focusItem(id){var el=document.getElementById('it-'+id);if(!el)return;var dt=el.closest('details');if(dt){dt.open=true;if(el.classList.contains('done'))dt.classList.add('showdone')}
+  try{el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}catch(e){el.scrollIntoView()}el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+function paintFab(){var fab=$('#fab'),st=D.stages.filter(function(s){return s.hash===cur})[0];if(!st){fab.classList.add('off');return}var nx=nextItem(st);if(!nx){fab.classList.add('off');return}
+  fab.dataset.it=nx.it.id;$('#fabT').textContent='다음: '+nx.it.t;var el=document.getElementById('it-'+nx.it.id),vis=false,up=false;if(el){var r=el.getBoundingClientRect();vis=r.top<innerHeight-150&&r.bottom>100;up=r.bottom<=100}fab.classList.toggle('up',up);fab.classList.toggle('off',vis)}
+var fabRaf=0;window.addEventListener('scroll',function(){if(fabRaf)return;fabRaf=requestAnimationFrame(function(){fabRaf=0;paintFab()})},{passive:true});
+
+/* ---------- 동작 ---------- */
+var toastT;function toast(m,undo,label){var t=$('#toast');t.textContent=m;if(undo){var b=document.createElement('button');b.type='button';b.textContent=label||'되돌리기';b.onclick=function(){t.classList.remove('on');undo()};t.appendChild(b)}t.classList.toggle('act',!!undo);t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},undo?5000:2400)}
+var celeb={},homeT=0;
+function toggle(id,auto,silent){var f=findItem(id);if(!f)return;var st=f.st;
+  var before=prog(st).pct,allBefore=progAll().pct;if(S.c[id]){delete S.c[id];if(!auto)S.x[id]=1}else{S.c[id]=1;if(!auto)delete S.x[id]}save();
+  var el=document.getElementById('it-'+id);if(el){var on=!!S.c[id];el.classList.toggle('done',on);el.classList.remove('open');$('.ck',el).setAttribute('aria-checked',on);
+    if(on){el.classList.add('leaving');setTimeout(function(){el.classList.remove('leaving')},900)}}
+  try{if(S.c[id]&&navigator.vibrate)navigator.vibrate(12)}catch(e){}
+  var q=prog(st);var b=$('#stBar');if(b){$('span',b).style.width=q.pct+'%';b.setAttribute('aria-valuenow',q.pct);b.classList.toggle('full',q.pct===100);$('#stCnt').textContent=q.done+' / '+q.total+' · '+q.pct+'%';var eo=$('#emptyok');if(eo)eo.classList.toggle('on',q.pct===100)}
+  if(cur==='plan'&&$('#plCnt')){var pa=progAll();$('#plCnt').textContent='오픈까지 '+pa.done+' / '+pa.total;markGroups();var ac=$('.alert');if(ac){var od2=overdue();if(!od2.length){ac.hidden=true}else{$('.at',ac).textContent='날짜가 지난 일 '+od2.length+'개';var fb=$('[data-focus]',ac);if(fb)fb.dataset.focus=od2[0].it.id}}}
+  paintTop();paintFab();
+  if(cur==='home'){clearTimeout(homeT);homeT=setTimeout(function(){if(cur==='home'&&!$('#ov').classList.contains('on'))route(true,'home')},650)}
+  var cel=false;if(S.c[id]){if(progAll().pct===100&&allBefore<100&&!celeb.all){cel=true;celeb.all=1;party(2);toast('오픈 준비를 모두 끝냈어요. 축하합니다')}
+    else if(q.pct===100&&before<100&&!celeb[st.hash]){cel=true;celeb[st.hash]=1;party(1);var ix=D.stages.indexOf(st),nx=D.stages[ix+1];if(cur===st.hash)toast(st.name+' 단계를 끝냈어요',function(){go(nx?nx.hash:'home')},nx?'다음 단계로':'홈으로');else toast(st.name+' 단계를 끝냈어요')}}
+  if(!cel&&!silent&&!auto&&S.c[id])toast('끝냈어요',function(){toggle(id,false,true)})}
+function party(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.createElement('canvas');c.className='fx';document.body.appendChild(c);var dpr=Math.min(2,window.devicePixelRatio||1),W=c.width=innerWidth*dpr,H=c.height=innerHeight*dpr,x=c.getContext('2d');
+  var cols=['#A6471F','#A8792B','#2F7A55','#E7C77A','#2B2622'],P=[];for(var i=0;i<70*n;i++){var a=Math.random()*Math.PI-Math.PI,v=(6+Math.random()*9)*dpr;P.push({x:W/2,y:H*0.42,vx:Math.cos(a)*v*1.2,vy:Math.sin(a)*v-4*dpr,s:(4+Math.random()*5)*dpr,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.4})}
+  var t0=performance.now();(function f(t){var k=(t-t0)/1700;x.clearRect(0,0,W,H);P.forEach(function(p){p.vy+=.32*dpr;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,1-k);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);x.restore()});if(k<1)requestAnimationFrame(f);else c.remove()})(t0)}
+var prevA={};document.addEventListener('focusin',function(e){var id=e.target&&e.target.dataset&&e.target.dataset.f;if(id&&D.anchors.some(function(a){return a.f===id}))prevA[id]=S.f[id]||''});
+function allDues(){var m={};D.stages.forEach(function(s){items(s).forEach(function(i){var d=dueOf(i);m[i.id]=d?ymd(d):''})});return m}
+function onInput(e){var el=e.target,id=el.dataset&&el.dataset.f;if(!id)return;var v=el.value;
+  if(el.dataset.num){
+    if(el.dataset.man&&/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(v)){if(e.type!=='change')return;var mm=/^\s*(?:([\d,.]+)\s*억)?\s*(?:([\d,.]+)\s*천)?\s*([\d,.]*)/.exec(v),pf=function(x){return parseFloat(String(x||'0').replace(/,/g,''))||0};
+      v=(mm&&/억|천/.test(v))?String(Math.round(pf(mm[1])*10000+pf(mm[2])*1000+pf(mm[3]))):v.replace(/[^0-9.]/g,'');if(v==='0')v='';el.value=v===''?'':fmtIn(v)}
+    else{var raw=v.replace(/[^0-9.]/g,'');var parts=raw.split('.');raw=parts[0].slice(0,9)+(parts.length>1?'.'+parts.slice(1).join('').slice(0,2):'');v=raw;var shownV=raw===''?'':fmtIn(raw)+(raw.slice(-1)==='.'?'.':'');if(el.value!==shownV)el.value=shownV}}
+  if(v==='')S.f[id]='';else S.f[id]=v;
+  $$('[data-f="'+id+'"]').forEach(function(o){if(o!==el){o.value=o.dataset.num?(v===''?'':fmtIn(v)):v}});
+  $$('[data-dd="'+id+'"]').forEach(function(o){o.textContent=dday(v)});paintCalcs();save();
+  if(e.type==='change'&&D.anchors.some(function(a){return a.f===id})){var c=anchorDate('c'),b=anchorDate('b'),o=anchorDate('o');
+    if(!c||!b||!o||c>b||b>o){S.f[id]=prevA[id]||'';save();toast('계약일, 잔금일, 오픈일 순서여야 해요. 날짜를 되돌렸어요')}
+    else{var nv=S.f[id],ov=prevA[id]||'';S.f[id]=ov;var m0=allDues();S.f[id]=nv;var m1=allDues(),mv=Object.keys(m1).filter(function(k){return m0[k]!==m1[k]}).length,an=D.anchors.filter(function(a){return a.f===id})[0];prevA[id]=nv;
+      if(nv!==ov&&mv)toast(an.name+'을 '+md(pd(F(id)))+'로 바꿨어요. 기한 '+mv+'개가 움직였어요. 본문과 특약에 적힌 날짜는 직접 고쳐 주세요',function(){S.f[id]=ov;prevA[id]=ov;save();route(true,cur)})}
+    route(true,cur);return}
+  if(e.type==='change'){var art=el.closest('.it');if(art&&!art.classList.contains('done')){var aid=art.id.replace('it-',''),fs=$$('[data-f]',art);
+    if(!S.x[aid]&&fs.length&&fs.every(function(o){return String(o.value).trim()!==''})){
+      if($('textarea',art)){if(art.classList.contains('must'))toast('답을 적어 뒀어요. 된다는 답이면 체크하세요')}
+      else{var cb=$('.calc.bad',art);
+        if(cb&&!cb.hidden)toast('계산 결과를 보고 직접 체크해 주세요');else{toggle(aid,true);toast('입력을 마쳐서 체크했어요',function(){toggle(aid,false,true)})}}}}}}
+document.addEventListener('input',onInput);document.addEventListener('change',onInput);
+document.addEventListener('click',function(e){var t=e.target;
+  var tl=t.closest('a.tel');if(tl){var nm=tl.dataset.tel;try{navigator.clipboard.writeText(nm).then(function(){toast(nm+' · 번호도 복사했어요')},function(){})}catch(e2){}return}
+  if(t.closest('#skip')){$('#main').focus();return}
+  var cp=t.closest('[data-copy]');if(cp){var fi=findItem(cp.dataset.copy);if(fi)copyText(termOf(fi.it),'문구를 복사했어요. 카카오톡이나 메모에 붙여 넣으세요','복사할 문구');return}
+  var sd=t.closest('[data-showdone]');if(sd){var onn=sd.closest('details').classList.toggle('showdone');sd.textContent=onn?'끝낸 것 접기':'끝낸 것 보기';return}
+  var tr=t.closest('[data-tri]');if(tr){toggle(tr.dataset.tri,false,true);tr.setAttribute('aria-pressed',!!S.c[tr.dataset.tri]);return}
+  var ck=t.closest('[data-ck]');if(ck){if(ck.classList.contains('tt')&&S.c[ck.dataset.ck]){var ar=ck.closest('.it');if(ar&&!ar.classList.contains('pr'))ar.classList.toggle('open');return}toggle(ck.dataset.ck);return}
+  var more=t.closest('.more');if(more){var open=more.getAttribute('aria-expanded')!=='true';more.setAttribute('aria-expanded',open);document.getElementById(more.getAttribute('aria-controls')).classList.toggle('open',open);return}
+  var fc=t.closest('[data-focus]');if(fc){var fe=document.getElementById('it-'+fc.dataset.focus);if(fe){var dt=fe.closest('details');if(dt)dt.open=true;focusItem(fc.dataset.focus)}return}
+  var g=t.closest('[data-go]');if(g){go(g.dataset.go,g.dataset.it);return}
+  var chip=t.closest('.chip');if(chip){go(chip.dataset.h);return}
+  var fl=t.closest('[data-filter]');if(fl){ui.filter=fl.dataset.filter;viewSupport();return}
+  var mk=t.closest('[data-mark]');if(mk){var id=mk.dataset.mark;if(S.s[id])delete S.s[id];else S.s[id]=1;save();mk.setAttribute('aria-pressed',!!S.s[id]);mk.textContent=S.s[id]?'담음':'담기';var n=D.support.items.filter(function(x){return S.s[x.id]}).length;$('#spCnt').textContent='신청하려고 담은 것 '+n+'개';return}
+  if(t.closest('#hideB')){var b=$('#hideB'),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);ui.hide[cur]=on;saveUi();$('#sv').classList.toggle('hide-done',on);return}
+  if(t.closest('#fab')){focusItem($('#fab').dataset.it);return}
+  if(t.closest('#menuB')){openMenu();return}
+  if(t.closest('#save')){S.ts=Date.now();var ok=saveLocal();pushCloud();saved();toast(ok||cloud.ok?'저장했어요 · '+hm(S.ts):'이 브라우저에서는 저장이 안 돼요. 메뉴에서 백업 코드를 복사하세요');return}
+  var act=t.closest('[data-act]');if(act){sheetAct(act.dataset.act);return}
+  if(t===$('#ov')){closeSheet()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();if(e.key==='Tab'&&$('#ov').classList.contains('on')){var fs=$$('#sheet button, #sheet textarea, #sheet a');if(!fs.length)return;var a=fs[0],z=fs[fs.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+window.addEventListener('hashchange',function(){route()});
+window.addEventListener('popstate',function(){if($('#ov').classList.contains('on')&&!(history.state&&history.state.sh))closeSheet(true)});
+window.addEventListener('storage',function(e){if(e.key!==LS)return;var ae=document.activeElement;if(ae&&/INPUT|TEXTAREA/.test(ae.tagName))return;loadLocal();route(true,cur);saved()});
+var dayNow=ymd(today());setInterval(function(){var d=ymd(today());if(d!==dayNow){var ae=document.activeElement;if(ae&&/INPUT|TEXTAREA/.test(ae.tagName))return;dayNow=d;route(true,cur)}},60000);
+
+/* ---------- 메뉴 ---------- */
+var lastFocus=null,triDirty=false;
+var INERT=['#main','.head','.top','#fab'];
+function openSheet(html){if(!$('#ov').classList.contains('on')){lastFocus=document.activeElement;try{history.pushState({sh:1},'')}catch(e){}}$('#sheet').innerHTML=html;$('#ov').classList.add('on');document.body.classList.add('sheet-on');INERT.forEach(function(q){var n=$(q);if(n)n.inert=true});var f=$('#sheet button, #sheet textarea');if(f)f.focus()}
+function closeSheet(fromPop){if(!$('#ov').classList.contains('on'))return;$('#ov').classList.remove('on');document.body.classList.remove('sheet-on');INERT.forEach(function(q){var n=$(q);if(n)n.inert=false});
+  if(fromPop!==true){try{if(history.state&&history.state.sh)history.back()}catch(e){}}
+  if(triDirty){triDirty=false;route(true,cur)}if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function lite(){var f={};Object.keys(S.f).forEach(function(k){if(k!=='memo'&&k.indexOf('m_')!==0)f[k]=S.f[k]});return btoa(unescape(encodeURIComponent(JSON.stringify({c:S.c,f:f,s:S.s,x:{},ts:S.ts}))))}
+function parseCode(raw){var best='';String(raw).split(/[^A-Za-z0-9+\/=\r\n]+/).forEach(function(x){x=x.replace(/[\r\n]/g,'');if(x.length>best.length)best=x});var j=JSON.parse(decodeURIComponent(escape(atob(best))));var o=clean(j);if(!o||!j.c||typeof j.c!=='object')throw 0;return o}
+function mergeState(o){var add=Object.keys(o.c).filter(function(k){return !S.c[k]}).length;Object.keys(o.c).forEach(function(k){S.c[k]=1});Object.keys(o.s).forEach(function(k){S.s[k]=1});Object.keys(o.f).forEach(function(k){if(o.f[k]!==''&&(!S.f[k]||o.ts>S.ts))S.f[k]=o.f[k]});return add}
+function pageUrl(){return location.href.split('#')[0]}
+function openOut(){var u=pageUrl();
+  if(inKakao){var k=u;if(Object.keys(S.c).length){var c0=lite();if(c0.length<1800)k+='#i='+c0}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(k);return}
+  if(isAnd){location.href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';return}
+  copyText(u,'주소를 복사했어요. 사파리 주소창에 붙여 넣으세요','주소')}
+function importHash(){var h=hashNow();if(h.indexOf('i=')!==0)return;try{var o=parseCode(h.slice(2));keepPrev();var add=mergeState(o);S.ts=Date.now();saveLocal();setTimeout(function(){toast('받은 진행 상황을 합쳤어요 · 새로 체크된 일 '+add+'개')},400)}catch(e){setTimeout(function(){toast('링크의 진행 상황을 읽지 못했어요')},400)}
+  try{history.replaceState(null,'',pageUrl()+'#home')}catch(e){try{location.hash='home'}catch(e2){}}}
+function code(){return btoa(unescape(encodeURIComponent(JSON.stringify({c:S.c,f:S.f,s:S.s,x:S.x,ts:S.ts}))))}
+function copyText(tx,okMsg,title){var fail=function(){openSheet('<h3 id="shT">'+esc(title||'복사할 글')+'</h3><p>자동 복사가 막혀 있어요. 아래 글자를 길게 눌러 전체 복사하세요.</p><textarea readonly id="codeT" aria-label="복사할 글" style="min-height:170px;font-family:inherit;font-size:14px">'+esc(tx)+'</textarea><div class="acts"><button class="btn ghost" data-act="close">닫기</button></div>');var ta=$('#codeT');ta.focus();ta.select()};
+  try{navigator.clipboard.writeText(tx).then(function(){toast(okMsg)},fail)}catch(e){fail()}}
+function bkTxt(){if(!S.bk)return '아직 백업한 적이 없어요.';var d=new Date(S.bk);return '마지막 백업 '+(d.getMonth()+1)+'. '+d.getDate()+'. '+hm(S.bk)+'.'}
+function openMenu(){var web=/^https?:/.test(location.protocol);
+  openSheet('<h3 id="shT">백업과 공유</h3><p>'+(cloud.ok?'체크와 입력은 내 Claude 계정에 저장돼요. 같은 계정으로 열면 다른 기기에서도 이어져요.':(canStore?'체크와 입력은 지금 쓰는 기기의 브라우저에 저장돼요. 다른 기기나 함께 준비하는 사람과 맞추려면 링크나 백업 코드를 보내세요. '+(D.meta.pub?'이 주소는 함께 준비하는 사람에게만 보내세요. ':'')+bkTxt():'<strong>이 브라우저에서는 저장이 안 돼요.</strong> 닫기 전에 백업 코드를 복사해 두고, 다음에 열 때 붙여 넣으세요.'))+'</p><div class="acts">'
+   +(web?'<button class="btn" data-act="sharelink">내 진행 상황을 링크로 보내기</button>':'')
+   +'<button class="btn'+(web?' ghost':'')+'" data-act="copy">백업 코드 복사</button><button class="btn ghost" data-act="paste">백업 코드 붙여 넣기</button><button class="btn ghost" data-act="summary">진행 상황 글로 복사 (카톡용)</button>'+(hasPrev()?'<button class="btn ghost" data-act="undo">방금 불러오기·지우기 취소</button>':'')+'<button class="btn ghost" data-act="reset">처음부터 다시 하기</button><button class="btn ghost" data-act="close">닫기</button></div>')}
+function sheetAct(a){
+  if(a==='close'){closeSheet();return}
+  if(a==='openout'){openOut();return}
+  if(a==='iosok'){ui.ios=1;saveUi();route(true,cur);return}
+  if(a==='sharelink'){var lk=pageUrl()+'#i='+lite();closeSheet();copyText(lk,'링크를 복사했어요. 받는 사람이 열면 체크가 합쳐져요. 메모는 빠져요','진행 상황 링크');return}
+  if(a==='terms'){if(!D.terms)return;openSheet('<h3 id="shT">'+esc(D.terms.title)+'</h3><p>'+esc(D.terms.note)+'</p><div class="terms" tabindex="0">'+esc(D.terms.text)+'</div><div class="acts"><button class="btn" data-act="copyterms">전체 복사</button>'+(D.terms.core?'<button class="btn ghost" data-act="copycore">꼭 지킬 '+D.terms.core.length+'개 조만 복사</button>':'')+'<button class="btn ghost" data-act="close">닫기</button></div>');return}
+  if(a==='copybudget'){var tx=D.budget.rows.map(function(r){var v=num(F(r.id));return r.label+'\t'+(v==null?'':fmt(v)+'만원')}).join('\n');var tot=0;D.budget.rows.forEach(function(r){tot+=num(F(r.id))||0});tx+='\n합계\t'+fmt(tot)+'만원';copyText(tx,'표를 복사했어요','예산 표');return}
+  if(a==='copycore'){if(D.terms&&D.terms.core){var bl=D.terms.text.split('\n\n').filter(function(b){return D.terms.core.some(function(k){return b.indexOf(k+' ')===0})});closeSheet();copyText('특약사항\n\n'+bl.join('\n\n'),'꼭 지킬 조항만 복사했어요','특약 문안')}return}
+  if(a==='copyterms'){if(D.terms){closeSheet();copyText(D.terms.text,'특약 문안 전체를 복사했어요. 중개사에게 보내세요','특약 문안')}return}
+  if(a==='summary'){var p=progAll(),od=overdue(),t0=today(),S1=['갈비찜 창업 체크리스트 · 오픈까지 '+p.pct+'% ('+p.done+'/'+p.total+')',D.anchors.map(function(x){var d=pd(F(x.f)),n=diff(d);return x.name+' '+md(d)+' '+(n<0?'지남':ddTxt(n))}).join(' · ')];
+    if(od.length){S1.push('','날짜 지난 일 '+od.length+'개');od.slice(0,8).forEach(function(x){S1.push('- '+x.it.t+' ('+md(x.d)+')')})}
+    var nx=pending().filter(function(x){return !x.d||x.d>=t0}).slice(0,5);if(nx.length){S1.push('','다음 할 일');nx.forEach(function(x){S1.push('- '+x.it.t+(x.d?' ('+md(x.d)+'까지)':''))})}
+    closeSheet();copyText(S1.join('\n'),'진행 상황을 복사했어요','진행 상황');return}
+  if(a==='triage'){var od3=overdue();triDirty=true;openSheet('<h3 id="shT">끝낸 일 고르기</h3><p>이미 끝낸 것을 누르면 체크돼요. 아직 못 한 것은 그대로 두세요.</p><div class="tri">'+od3.map(function(x){return '<button class="trb" aria-pressed="false" data-tri="'+x.it.id+'"><i></i><span><small>'+md(x.d)+' · '+esc(x.st.name)+'</small><br>'+esc(x.it.t)+'</span></button>'}).join('')+'</div><div class="acts"><button class="btn" data-act="close">완료</button></div>');return}
+  if(a==='copy'){var c=code();var show=function(ok){if(ok){S.bk=Date.now();saveLocal()}openSheet('<h3 id="shT">백업 코드</h3><p>'+(ok?'코드를 복사했어요. 메모장이나 카카오톡 나에게 보내기에 붙여 두세요.':'자동 복사가 막혀 있어요. 아래 글자를 길게 눌러 전체 복사한 뒤 메모장이나 카카오톡 나에게 보내기에 붙여 두세요.')+'</p><textarea readonly id="codeT" aria-label="백업 코드">'+esc(c)+'</textarea><div class="acts"><button class="btn ghost" data-act="close">닫기</button></div>');var ta=$('#codeT');ta.focus();ta.select()};
+    try{navigator.clipboard.writeText(c).then(function(){show(true)},function(){show(false)})}catch(e){show(false)}return}
+  if(a==='paste'){openSheet('<h3 id="shT">백업 코드 붙여 넣기</h3><p>받은 코드를 아래에 붙여 넣으세요. 합치면 양쪽에서 체크한 것이 모두 남아요. 체크를 푼 것은 전달되지 않아요.</p><textarea id="codeIn" aria-label="백업 코드 붙여 넣기" placeholder="여기에 붙여 넣기"></textarea><div class="acts"><button class="btn" data-act="merge">내 것과 합치기</button><button class="btn ghost" data-act="restore">받은 것으로 바꾸기</button><button class="btn ghost" data-act="close">취소</button></div>');return}
+  if(a==='merge'||a==='restore'){try{var o=parseCode($('#codeIn').value);keepPrev();var msg;if(a==='merge'){var add=mergeState(o);msg='합쳤어요 · 새로 체크된 일 '+add+'개'}else{setState(o);msg='불러왔어요 · 체크 '+Object.keys(S.c).length+'개'}save();closeSheet();route(false,cur);toast(msg,function(){sheetAct('undo')})}catch(e){toast('코드가 중간에 잘린 것 같아요. 처음부터 끝까지 다시 복사해 주세요')}return}
+  if(a==='undo'){try{var o2=clean(JSON.parse(localStorage.getItem(LS+'-prev')));if(!o2)throw 0;var now=JSON.stringify(S);setState(o2);localStorage.setItem(LS+'-prev',now);save();closeSheet();route(false,cur);toast('직전 상태로 되돌렸어요')}catch(e){toast('되돌릴 내용이 없어요')}return}
+  if(a==='reset'){openSheet('<h3 id="shT">체크 '+Object.keys(S.c).length+'개와 적은 내용을 모두 지울까요?</h3><p>지운 뒤에도 메뉴에서 한 번은 되돌릴 수 있어요.</p><div class="acts"><button class="btn warn" data-act="reset2">모두 지우기</button><button class="btn ghost" data-act="close">취소</button></div>');return}
+  if(a==='reset2'){keepPrev();S.c={};S.f={};S.s={};S.x={};save();closeSheet();route(false,cur);toast('모두 지웠어요',function(){sheetAct('undo')})}}
+
+/* ---------- 시작 ---------- */
+loadLocal();importHash();chipsHTML();route();saved();initCloud();
+(function(){var b=$('#inapp');if(b)b.hidden=!inApp})();
+try{if(D.meta.pub&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')}catch(e){}
+})();
+</script>
+</body>
+</html>
