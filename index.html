@@ -558,14 +558,16 @@ var CALC={
  budget:function(){var t=0,n=0;D.budget.rows.forEach(function(r){var v=num(F(r.id));if(v!=null){t+=v;n++}});if(!n)return null;var rent=num(F('rent'));var h='적은 금액 합계 <b>'+won(t)+'</b>.';var op=num(F('bg_run'));if(rent&&(op==null||op<rent*3))h+=' 운영 자금은 월세 포함 고정비 3~6개월 치를 따로 두세요.';return {cls:'',html:h}},
  quote:function(){var v=['q_a','q_b','q_c'].map(function(k){return num(F(k))}).filter(function(x){return x!=null&&x>0});if(v.length<2)return null;var mn=Math.min.apply(null,v),mx=Math.max.apply(null,v);return {cls:'',html:'최저 <b>'+won(mn)+'</b>, 최고 <b>'+won(mx)+'</b>, 차이 <b>'+won(mx-mn)+'</b>. 싼 견적은 빠진 공사가 없는지 먼저 봐요.'}}
 };
-var LEAD={c2:{a:'o',o:-5,nm:'시험 운영일',base:['b',-14],vb:'끝나요'},c8:{a:'b',o:0,nm:'잔금일'},d4:{a:'o',o:0,nm:'오픈일'},d5:{a:'o',o:0,nm:'오픈일'},d9:{a:'o',o:0,nm:'오픈일',tail:'신청을 앞당기거나 첫 주는 술 없이 열어요.'}};
+var LEAD={c2:{a:'o',o:-5,nm:'시험 운영일',base:['b',-14],vb:'끝나요'},c8:{a:'b',o:0,nm:'잔금일'},d4:{a:'o',o:0,nm:'오픈일'},d5:{a:'o',o:0,nm:'오픈일',vb:'승인이 나요'},d9:{a:'o',o:0,nm:'오픈일',tail:'신청을 앞당기거나 첫 주는 술 없이 열어요.'}};
 function bizBack(d){var g=0;while(isOff(d)&&g++<14)d=addD(d,-1);return d}
 Object.keys(LEAD).forEach(function(id){CALC['lead_'+id]=function(){var c=LEAD[id],n=Math.round(parseFloat(F('n_'+id)));if(!n||n<0||n>400)return null;var f=findItem(id),du=f&&dueOf(f.it);if(c.base){var ba=anchorDate(c.base[0]);if(ba)du=bizBack(addD(ba,c.base[1]))}
   var la=anchorDate(c.a),lim=la?(c.o?bizBack(addD(la,c.o)):la):null,ds=function(d){return (d.getMonth()+1)+'. '+d.getDate()+'.'};
   var t=today(),base=du&&du>t?du:t,r=base,k=0,hol=false;while(k<n){r=addD(r,1);if(isOff(r)){if(r.getDay()!==0&&r.getDay()!==6&&(!lim||r<lim))hol=true}else k++}
+  if(hol&&lim){var r2=base,k2=0;while(k2<n){r2=addD(r2,1);if(r2.getDay()!==0&&r2.getDay()!==6)k2++}if(r2>=lim)hol=false}
+  var sl=0,d1=addD(r,1),g1=0;while(lim&&d1<lim&&g1++<800){if(!isOff(d1))sl++;d1=addD(d1,1)}
   var s=(base>t?md(base)+'에 신청하면 ':'오늘 신청하면 ')+'영업일로 '+n+'일 뒤인 <b>'+md(r)+'</b>쯤 '+(c.vb||'나와요')+'.';
   if(lim&&r>=lim)return {cls:'bad',html:s+' '+(hol?'연휴가 끼어 ':'')+c.nm+'('+ds(lim)+')에 못 맞춰요. '+(c.tail||'신청을 앞당기거나 일정을 다시 봐요.')};
-  return {cls:'',html:s+(lim?' '+c.nm+'('+ds(lim)+')까지 '+Math.round((lim-r)/864e5)+'일 남아요.':'')}}});
+  return {cls:'',html:s+(lim?' '+c.nm+'('+ds(lim)+')'+(sl?'까지 영업일로 '+sl+'일 여유가 있어요.':' 전 영업일 여유가 없어요. 하루만 밀려도 못 맞춰요.'):'')}}});
 function paintCalcs(root){$$('[data-calc]',root||document).forEach(function(el){var r=CALC[el.dataset.calc]&&CALC[el.dataset.calc]();if(!r){el.hidden=true;return}el.hidden=false;el.className='calc '+(r.cls||'');el.innerHTML=r.html})}
 function dday(v){if(!v)return '';var d=new Date(v+'T00:00:00');if(isNaN(d))return '';var t=new Date();t.setHours(0,0,0,0);var n=Math.round((d-t)/864e5);return n===0?'오늘':(n>0?'D-'+n:'D+'+(-n))}
 
@@ -750,7 +752,7 @@ function onInput(e){var el=e.target,id=el.dataset&&el.dataset.f;if(!id)return;va
       v=(mm&&/억|천/.test(v))?String(Math.round(pf(mm[1])*10000+pf(mm[2])*1000+pf(mm[3]))):v.replace(/[^0-9.]/g,'');if(v==='0')v='';el.value=v===''?'':fmtIn(v)}
     else{var raw=v.replace(/[^0-9.]/g,'');var parts=raw.split('.');raw=parts[0].slice(0,9)+(parts.length>1?'.'+parts.slice(1).join('').slice(0,2):'');v=raw;var shownV=raw===''?'':fmtIn(raw)+(raw.slice(-1)==='.'?'.':'');if(el.value!==shownV)el.value=shownV}}
   if(v==='')S.f[id]='';else S.f[id]=v;
-  if(id.indexOf('tm_')===0&&e.type==='change')termAuto(id.slice(3));
+  if(id.indexOf('tm_')===0&&e.type==='change'){termAuto(id.slice(3));paintUn(id.slice(3))}
   $$('[data-f="'+id+'"]').forEach(function(o){if(o!==el){if(o.dataset.yn)o.checked=v==='1';else o.value=o.dataset.num?(v===''?'':fmtIn(v)):v}});
   $$('[data-dd="'+id+'"]').forEach(function(o){o.textContent=dday(v)});paintCalcs();save();
   if(e.type==='change'&&D.anchors.some(function(a){return a.f===id})){var c=anchorDate('c'),b=anchorDate('b'),o=anchorDate('o');
@@ -783,7 +785,7 @@ document.addEventListener('click',function(e){var t=e.target;
   if(t.closest('#save')){S.ts=Date.now();var ok=saveLocal();pushCloud();saved();toast(ok||cloud.ok?'저장했어요 · '+hm(S.ts):'이 브라우저에서는 저장이 안 돼요. 메뉴에서 백업 코드를 복사하세요');return}
   var tj=t.closest('[data-tj]');if(tj){var tc=document.getElementById('tc-'+tj.dataset.tj);if(tc){var tr0=$('#sheet .terms');if(tr0.classList.contains('coreonly')&&!tc.classList.contains('core')){tr0.classList.remove('coreonly');var b0=$('#sheet [data-act="tcore"]');if(b0){b0.setAttribute('aria-pressed','false');b0.textContent='꼭 지킬 '+D.terms.core.length+'개 조만 보기'}}tc.scrollIntoView({block:'start',behavior:'smooth'})}return}
   var tp=t.closest('[data-tp]');if(tp){var pn=document.getElementById('tp-'+tp.dataset.tp),was=!pn.hidden;$$('#sheet .tpan').forEach(function(x){x.hidden=true});$$('#sheet [data-tp]').forEach(function(x){x.setAttribute('aria-expanded','false')});if(!was){pn.hidden=false;tp.setAttribute('aria-expanded','true')}return}
-  var ta=t.closest('[data-ta]');if(ta){var tk='t_'+ta.dataset.ta,nv2=S.f[tk]===ta.dataset.v?'':ta.dataset.v;S.f[tk]=nv2;save();$$('[data-ta="'+ta.dataset.ta+'"]').forEach(function(o){o.setAttribute('aria-pressed',o.dataset.v===nv2)});var tmi=$('[data-f="tm_'+ta.dataset.ta+'"]');if(tmi){tmi.hidden=nv2!=='mod';if(nv2==='mod')tmi.focus()}var twe=$('[data-tw="'+ta.dataset.ta+'"]');if(twe){var twt=twTxt(ta.dataset.ta);twe.textContent=twt;twe.hidden=!twt}termAuto(ta.dataset.ta);$$('[data-tsum]').forEach(function(x){x.textContent=tsumTxt()});var tn=$('#tansN');if(tn){var all2=termBlocks().cl;tn.textContent=all2.filter(function(c){return F('t_'+c.k)}).length+' / '+all2.length}return}
+  var ta=t.closest('[data-ta]');if(ta){var tk='t_'+ta.dataset.ta,nv2=S.f[tk]===ta.dataset.v?'':ta.dataset.v;S.f[tk]=nv2;save();$$('[data-ta="'+ta.dataset.ta+'"]').forEach(function(o){o.setAttribute('aria-pressed',o.dataset.v===nv2)});var tmi=$('[data-f="tm_'+ta.dataset.ta+'"]');if(tmi){tmi.hidden=nv2!=='mod';if(nv2==='mod')tmi.focus()}var twe=$('[data-tw="'+ta.dataset.ta+'"]');if(twe){var twt=twTxt(ta.dataset.ta);twe.textContent=twt;twe.hidden=!twt}termAuto(ta.dataset.ta);paintUn(ta.dataset.ta);$$('[data-tsum]').forEach(function(x){x.textContent=tsumTxt()});var tn=$('#tansN');if(tn){var all2=termBlocks().cl;tn.textContent=all2.filter(function(c){return F('t_'+c.k)}).length+' / '+all2.length}return}
   var act=t.closest('[data-act]');if(act){sheetAct(act.dataset.act);return}
   if(t===$('#ov')){closeSheet()}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();if(e.key==='Tab'&&$('#ov').classList.contains('on')){var fs=$$('#sheet button, #sheet textarea, #sheet a');if(!fs.length)return;var a=fs[0],z=fs[fs.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
@@ -811,6 +813,7 @@ function termAuto(k,quiet){var n=0,m=0;termAuto.ul=[];D.stages.forEach(function(
   if(n||m)triDirty=true;if((n||m)&&!quiet){save();paintTop()}
   if(!quiet){if(m)toast('답을 바꿔서 계약 단계의 특약 항목 '+m+'개의 체크를 풀었어요');else if(n)toast('계약 단계의 특약 항목 '+n+'개도 함께 체크했어요');else if(k&&F('t_'+k)==='mod'&&isCore(k))toast('꼭 지킬 조항이에요. 고친 내용을 보고 계약 단계에서 직접 체크하세요')}
   return m}
+function paintUn(k){D.stages.forEach(function(s){items(s).forEach(function(i){if(!i.tauto||!i.term||(k&&i.term.indexOf(k)<0))return;var ar=document.getElementById('it-'+i.id);if(!ar)return;var un=ar.querySelector('.unote'),ut=unLine(i);if(ut){if(!un){un=document.createElement('p');un.className='unote';ar.appendChild(un)}un.textContent=ut}else if(un)un.remove()})})}
 function unLine(it){if(!it.tauto||!it.term||!D.terms)return '';var cn=it.term.filter(function(x){return F('t_'+x)==='no'&&isCore(x)});
   if(S.c[it.id])return cn.length?cn.join(', ')+'가 뺌으로 적혀 있어요. 꼭 지킬 조항이에요.':'';
   if(cn.length)return cn.join(', ')+'는 꼭 지킬 조항이에요. 빠진 채로는 도장을 미루고 다시 생각해요.';
@@ -828,14 +831,15 @@ function termsHTML(){var tb=termBlocks(),core=D.terms.core||[],T=D.terms,ans=tb.
   return h+'<div class="acts"><button class="btn ghost" data-act="close">닫기</button></div>'}
 function lite(all){var f={};Object.keys(S.f).forEach(function(k){if(k!=='memo'&&(all||k.indexOf('m_')!==0))f[k]=S.f[k]});return btoa(unescape(encodeURIComponent(JSON.stringify({c:S.c,f:f,s:S.s,x:{},ts:S.ts}))))}
 function parseCode(raw){var best='';String(raw).split(/[^A-Za-z0-9+\/=\r\n]+/).forEach(function(x){x=x.replace(/[\r\n]/g,'');if(x.length>best.length)best=x});var j=JSON.parse(decodeURIComponent(escape(atob(best))));var o=clean(j);if(!o||!j.c||typeof j.c!=='object')throw 0;return o}
-function mergeState(o){var add=Object.keys(o.c).filter(function(k){return !S.c[k]}).length;Object.keys(o.c).forEach(function(k){S.c[k]=1});Object.keys(o.s).forEach(function(k){S.s[k]=1});mergeState.conf=0;mergeState.tconf=0;mergeState.tl=[];mergeState.nl=[];Object.keys(o.f).forEach(function(k){if(o.f[k]===''||/^(ov_|un_|au_)/.test(k))return;if(/^t_/.test(k)&&S.f[k]&&S.f[k]!==o.f[k]){mergeState.tconf++;mergeState.tl.push({k:k.slice(2),a:S.f[k],b:o.f[k]});return}if(/^(m_|tm_|memo$)/.test(k)&&S.f[k]&&S.f[k]!==o.f[k]){mergeState.conf++;return}if(!S.f[k]||o.ts>S.ts){if(/^t_/.test(k)&&o.f[k]==='no'&&S.f[k]!=='no'&&isCore(k.slice(2)))mergeState.nl.push(k.slice(2));S.f[k]=o.f[k]}});
-  mergeState.nl.forEach(function(k){D.stages.forEach(function(s){items(s).forEach(function(i){if(i.tauto&&i.term&&i.term.indexOf(k)>=0)S.f['ov_'+i.id]=''})})});mergeState.un=termAuto(null,true);mergeState.ul=termAuto.ul.slice();return Math.max(0,add-mergeState.un)}
-function mergeReport(){var L={ok:'받음',mod:'고침',no:'뺌'},tl=mergeState.tl||[],ul=mergeState.ul||[],nl=mergeState.nl||[];if(!tl.length&&!ul.length&&!nl.length)return false;var h='<h3 id="shT">합친 결과에서 확인할 것</h3>';
+function mergeState(o){var add=Object.keys(o.c).filter(function(k){return !S.c[k]}).length;Object.keys(o.c).forEach(function(k){S.c[k]=1});Object.keys(o.s).forEach(function(k){S.s[k]=1});mergeState.conf=0;mergeState.tconf=0;mergeState.tl=[];mergeState.nl=[];mergeState.ml=[];Object.keys(o.f).forEach(function(k){if(o.f[k]===''||/^(ov_|un_|au_)/.test(k))return;if(/^t_/.test(k)&&S.f[k]&&S.f[k]!==o.f[k]){mergeState.tconf++;mergeState.tl.push({k:k.slice(2),a:S.f[k],b:o.f[k]});return}if(/^(m_|tm_|memo$)/.test(k)&&S.f[k]&&S.f[k]!==o.f[k]){mergeState.conf++;return}if(!S.f[k]||o.ts>S.ts){if(/^t_/.test(k)&&o.f[k]==='no'&&S.f[k]!=='no'&&isCore(k.slice(2)))mergeState.nl.push(k.slice(2));if(/^t_/.test(k)&&o.f[k]==='mod'&&S.f[k]!=='mod'&&isCore(k.slice(2)))mergeState.ml.push({k:k.slice(2),t:String(o.f['tm_'+k.slice(2)]||'')});S.f[k]=o.f[k]}});
+  mergeState.nl.forEach(function(k){D.stages.forEach(function(s){items(s).forEach(function(i){if(i.tauto&&i.term&&i.term.indexOf(k)>=0)S.f['ov_'+i.id]=''})})});applyTok();mergeState.un=termAuto(null,true);mergeState.ul=termAuto.ul.slice();return Math.max(0,add-mergeState.un)}
+function mergeReport(){var L={ok:'받음',mod:'고침',no:'뺌'},tl=mergeState.tl||[],ul=mergeState.ul||[],nl=mergeState.nl||[],ml=mergeState.ml||[];if(!tl.length&&!ul.length&&!nl.length&&!ml.length)return false;var h='<h3 id="shT">합친 결과에서 확인할 것</h3>';
   if(nl.length)h+='<p>받은 답에 꼭 지킬 조항의 뺌이 있어요.</p><ul class="mrep">'+nl.map(function(k){return '<li><b>'+esc(k)+'</b> 뺌</li>'}).join('')+'</ul>';
+  if(ml.length)h+='<p>받은 답에 꼭 지킬 조항의 고침이 있어요. 고친 내용이 물러설 선 안인지 보고 계약 단계에서 직접 체크하세요.</p><ul class="mrep">'+ml.map(function(x){return '<li><b>'+esc(x.k)+'</b> 고침'+(x.t?': '+esc(x.t):' · 고친 내용은 아직 없어요')+'</li>'}).join('')+'</ul>';
   if(tl.length)h+='<p>임대인 답이 서로 달라요. 내 답을 남겼어요. 맞는 쪽을 특약 화면에서 다시 눌러 주세요.</p><ul class="mrep">'+tl.map(function(x){return '<li><b>'+esc(x.k)+'</b> 내 답 '+(L[x.a]||'없음')+' / 받은 답 '+(L[x.b]||'없음')+'</li>'}).join('')+'</ul>';
-  if(ul.length)h+='<p>꼭 지킬 조항이 뺌이라 체크를 푼 항목이에요.</p><ul class="mrep">'+ul.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>';
+  if(ul.length)h+='<p>'+(nl.length?'꼭 지킬 조항이 뺌이라 체크를 푼 항목이에요.':'임대인 답이 달라져 체크를 푼 항목이에요.')+'</p>'+'<ul class="mrep">'+ul.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>';
   openSheet(h+'<div class="acts"><button class="btn" data-act="terms">특약 화면 열기</button><button class="btn ghost" data-act="close">닫기</button></div>');return true}
-function confTxt(){return (mergeState.conf?' · 서로 다른 답 '+mergeState.conf+'개는 내 것을 남겼어요':'')+((mergeState.tconf||mergeState.un||(mergeState.nl||[]).length)?' · 임대인 답에 확인할 것이 있어요':'')}
+function confTxt(){return (mergeState.conf?' · 서로 다른 답 '+mergeState.conf+'개는 내 것을 남겼어요':'')+((mergeState.tconf||mergeState.un||(mergeState.nl||[]).length||(mergeState.ml||[]).length)?' · 임대인 답에 확인할 것이 있어요':'')}
 function pageUrl(){return location.href.split('#')[0]}
 function openOut(){var u=pageUrl();
   if(inKakao){var k=u;if(Object.keys(S.c).length){var c0=lite();if(c0.length<1800)k+='#i='+c0}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(k);return}
