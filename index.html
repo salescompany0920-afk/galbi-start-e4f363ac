@@ -564,10 +564,11 @@ Object.keys(LEAD).forEach(function(id){CALC['lead_'+id]=function(){var c=LEAD[id
   var la=anchorDate(c.a),lim=la?(c.o?bizBack(addD(la,c.o)):la):null,ds=function(d){return (d.getMonth()+1)+'. '+d.getDate()+'.'};
   var t=today(),base=du&&du>t?du:t,r=base,k=0,hol=false;while(k<n){r=addD(r,1);if(isOff(r)){if(r.getDay()!==0&&r.getDay()!==6&&(!lim||r<lim))hol=true}else k++}
   if(hol&&lim){var r2=base,k2=0;while(k2<n){r2=addD(r2,1);if(r2.getDay()!==0&&r2.getDay()!==6)k2++}if(r2>=lim)hol=false}
+  var hd=pd(D.holidays.slice().sort().pop()),nt=hd&&r>hd?' '+(hd.getMonth()+1)+'월 '+hd.getDate()+'일 뒤의 공휴일은 계산에 넣지 않았어요.':'';
   var sl=0,d1=addD(r,1),g1=0;while(lim&&d1<lim&&g1++<800){if(!isOff(d1))sl++;d1=addD(d1,1)}
   var s=(base>t?md(base)+'에 신청하면 ':'오늘 신청하면 ')+'영업일로 '+n+'일 뒤인 <b>'+md(r)+'</b>쯤 '+(c.vb||'나와요')+'.';
-  if(lim&&r>=lim)return {cls:'bad',html:s+' '+(hol?'연휴가 끼어 ':'')+c.nm+'('+ds(lim)+')에 못 맞춰요. '+(c.tail||'신청을 앞당기거나 일정을 다시 봐요.')};
-  return {cls:'',html:s+(lim?' '+c.nm+'('+ds(lim)+')'+(sl?'까지 영업일로 '+sl+'일 여유가 있어요.':' 전 영업일 여유가 없어요. 하루만 밀려도 못 맞춰요.'):'')}}});
+  if(lim&&r>=lim)return {cls:'bad',html:s+' '+(hol?'연휴가 끼어 ':'')+c.nm+'('+ds(lim)+')에 못 맞춰요. '+(c.tail||'신청을 앞당기거나 일정을 다시 봐요.')+nt};
+  return {cls:'',html:s+(lim?' '+c.nm+'('+ds(lim)+')'+(sl?'까지 영업일로 '+sl+'일 여유가 있어요.':' 전 영업일 여유가 없어요. 하루만 밀려도 못 맞춰요.'):'')+nt}}});
 function paintCalcs(root){$$('[data-calc]',root||document).forEach(function(el){var r=CALC[el.dataset.calc]&&CALC[el.dataset.calc]();if(!r){el.hidden=true;return}el.hidden=false;el.className='calc '+(r.cls||'');el.innerHTML=r.html})}
 function dday(v){if(!v)return '';var d=new Date(v+'T00:00:00');if(isNaN(d))return '';var t=new Date();t.setHours(0,0,0,0);var n=Math.round((d-t)/864e5);return n===0?'오늘':(n>0?'D-'+n:'D+'+(-n))}
 
@@ -803,6 +804,7 @@ function closeSheet(fromPop){if(!$('#ov').classList.contains('on'))return;$('#ov
   if(triDirty){triDirty=false;route(true,cur)}if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function termBlocks(){var bl=D.terms.text.split('\n\n');return {head:bl[0],cl:bl.slice(1).map(function(b){var m=/^(제\d+조) \(([^)]*)\)/.exec(b);return {k:m?m[1]:'',n:m?m[2]:'',t:b}})}}
 function ansTxt(){var tb=termBlocks(),L={ok:'받음',mod:'고침',no:'뺌'},a=['특약 조항별 임대인 답'],und=[];tb.cl.forEach(function(c){var v=F('t_'+c.k);if(!v){und.push(c.k);return}a.push(c.k+' '+c.n+': '+L[v]+(v==='mod'&&F('tm_'+c.k)?' ('+F('tm_'+c.k)+')':''))});if(und.length)a.push('아직 답 없음: '+und.join(', '));return a.join('\n')}
+function hasLink(k){return D.stages.some(function(s){return items(s).some(function(i){return i.tauto&&i.term&&i.term.indexOf(k)>=0})})}
 function isCore(k){return (D.terms.core||[]).indexOf(k)>=0}
 function termOk(k){var v=F('t_'+k);if(v==='ok')return true;return v==='mod'&&!isCore(k)&&!!String(F('tm_'+k)||'').trim()}
 function termAuto(k,quiet){var n=0,m=0;termAuto.ul=[];D.stages.forEach(function(s){items(s).forEach(function(i){if(!i.tauto||!i.term)return;if(k&&i.term.indexOf(k)<0)return;if(k)S.f['ov_'+i.id]='';
@@ -811,14 +813,14 @@ function termAuto(k,quiet){var n=0,m=0;termAuto.ul=[];D.stages.forEach(function(
     else if(S.c[i.id]&&S.f['ov_'+i.id]!=='1'&&(nos.some(isCore)||(!full&&au))){delete S.c[i.id];S.f['au_'+i.id]='';S.f['un_'+i.id]=nos.length?nos.join(', '):'-';termAuto.ul.push(i.t);m++}
     else if(k&&!S.c[i.id]&&S.f['un_'+i.id])S.f['un_'+i.id]=nos.length?nos.join(', '):''})});
   if(n||m)triDirty=true;if((n||m)&&!quiet){save();paintTop()}
-  if(!quiet){if(m)toast('답을 바꿔서 계약 단계의 특약 항목 '+m+'개의 체크를 풀었어요');else if(n)toast('계약 단계의 특약 항목 '+n+'개도 함께 체크했어요');else if(k&&F('t_'+k)==='mod'&&isCore(k))toast('꼭 지킬 조항이에요. 고친 내용을 보고 계약 단계에서 직접 체크하세요')}
+  if(!quiet){if(m)toast('답을 바꿔서 계약 단계의 특약 항목 '+m+'개의 체크를 풀었어요');else if(n)toast('계약 단계의 특약 항목 '+n+'개도 함께 체크했어요');else if(k&&F('t_'+k)==='mod'&&isCore(k))toast(hasLink(k)?'꼭 지킬 조항이에요. 고친 내용을 보고 계약 단계에서 직접 체크하세요':'꼭 지킬 조항이에요. 고친 내용이 물러설 선 안인지 보세요')}
   return m}
 function paintUn(k){D.stages.forEach(function(s){items(s).forEach(function(i){if(!i.tauto||!i.term||(k&&i.term.indexOf(k)<0))return;var ar=document.getElementById('it-'+i.id);if(!ar)return;var un=ar.querySelector('.unote'),ut=unLine(i);if(ut){if(!un){un=document.createElement('p');un.className='unote';ar.appendChild(un)}un.textContent=ut}else if(un)un.remove()})})}
 function unLine(it){if(!it.tauto||!it.term||!D.terms)return '';var cn=it.term.filter(function(x){return F('t_'+x)==='no'&&isCore(x)});
-  if(S.c[it.id])return cn.length?cn.join(', ')+'가 뺌으로 적혀 있어요. 꼭 지킬 조항이에요.':'';
+  var cm=it.term.filter(function(x){return F('t_'+x)==='mod'&&isCore(x)});if(S.c[it.id])return cn.length?cn.join(', ')+'가 뺌으로 적혀 있어요. 꼭 지킬 조항이에요.':(cm.length&&S.f['ov_'+it.id]!=='1'?cm.join(', ')+'가 고침으로 적혀 있어요. 고친 내용을 보고 체크를 그대로 둘지 정하세요.':'');
   if(cn.length)return cn.join(', ')+'는 꼭 지킬 조항이에요. 빠진 채로는 도장을 미루고 다시 생각해요.';
   var v=F('un_'+it.id);if(!v)return '';return v==='-'?'임대인 답이 바뀌어 체크가 풀렸어요. 다시 확인하고 체크하세요.':v+'를 빼서 체크가 풀렸어요. 빼기로 합의했으면 직접 체크하세요.'}
-function twTxt(k){var v=F('t_'+k);if(!isCore(k))return '';if(v==='no')return '꼭 지킬 조항이에요. 빠지면 계약을 미루고 다시 생각해요.';if(v==='mod')return '고친 내용이 물러설 선 안인지 보고 계약 단계에서 직접 체크하세요.';return ''}
+function twTxt(k){var v=F('t_'+k);if(!isCore(k))return '';if(v==='no')return '꼭 지킬 조항이에요. 빠지면 계약을 미루고 다시 생각해요.';if(v==='mod')return hasLink(k)?'고친 내용이 물러설 선 안인지 보고 계약 단계에서 직접 체크하세요.':'고친 내용이 물러설 선 안인지 보고 도장을 찍을지 정하세요.';return ''}
 function tsumTxt(){var cl=termBlocks().cl,c={ok:0,mod:0,no:0};cl.forEach(function(x){var v=F('t_'+x.k);if(c[v]!=null)c[v]++});var n=c.ok+c.mod+c.no;return n?'임대인 답 '+n+' / '+cl.length+' · 받음 '+c.ok+(c.mod?' · 고침 '+c.mod:'')+(c.no?' · 뺌 '+c.no:''):'임대인 답은 특약 화면에서 조항마다 눌러 두세요'}
 function termsHTML(){var tb=termBlocks(),core=D.terms.core||[],T=D.terms,ans=tb.cl.filter(function(c){return F('t_'+c.k)}).length;
   var h='<div class="tbar"><div class="tchips" role="group" aria-label="조문으로 이동">'+tb.cl.map(function(c,i){return '<button class="tchip'+(core.indexOf(c.k)>=0?' core':'')+'" data-tj="'+i+'">'+esc(c.k+' '+c.n)+'</button>'}).join('')+'</div><button class="shx" data-act="close" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
@@ -831,15 +833,27 @@ function termsHTML(){var tb=termBlocks(),core=D.terms.core||[],T=D.terms,ans=tb.
   return h+'<div class="acts"><button class="btn ghost" data-act="close">닫기</button></div>'}
 function lite(all){var f={};Object.keys(S.f).forEach(function(k){if(k!=='memo'&&(all||k.indexOf('m_')!==0))f[k]=S.f[k]});return btoa(unescape(encodeURIComponent(JSON.stringify({c:S.c,f:f,s:S.s,x:{},ts:S.ts}))))}
 function parseCode(raw){var best='';String(raw).split(/[^A-Za-z0-9+\/=\r\n]+/).forEach(function(x){x=x.replace(/[\r\n]/g,'');if(x.length>best.length)best=x});var j=JSON.parse(decodeURIComponent(escape(atob(best))));var o=clean(j);if(!o||!j.c||typeof j.c!=='object')throw 0;return o}
-function mergeState(o){var add=Object.keys(o.c).filter(function(k){return !S.c[k]}).length;Object.keys(o.c).forEach(function(k){S.c[k]=1});Object.keys(o.s).forEach(function(k){S.s[k]=1});mergeState.conf=0;mergeState.tconf=0;mergeState.tl=[];mergeState.nl=[];mergeState.ml=[];Object.keys(o.f).forEach(function(k){if(o.f[k]===''||/^(ov_|un_|au_)/.test(k))return;if(/^t_/.test(k)&&S.f[k]&&S.f[k]!==o.f[k]){mergeState.tconf++;mergeState.tl.push({k:k.slice(2),a:S.f[k],b:o.f[k]});return}if(/^(m_|tm_|memo$)/.test(k)&&S.f[k]&&S.f[k]!==o.f[k]){mergeState.conf++;return}if(!S.f[k]||o.ts>S.ts){if(/^t_/.test(k)&&o.f[k]==='no'&&S.f[k]!=='no'&&isCore(k.slice(2)))mergeState.nl.push(k.slice(2));if(/^t_/.test(k)&&o.f[k]==='mod'&&S.f[k]!=='mod'&&isCore(k.slice(2)))mergeState.ml.push({k:k.slice(2),t:String(o.f['tm_'+k.slice(2)]||'')});S.f[k]=o.f[k]}});
-  mergeState.nl.forEach(function(k){D.stages.forEach(function(s){items(s).forEach(function(i){if(i.tauto&&i.term&&i.term.indexOf(k)>=0)S.f['ov_'+i.id]=''})})});applyTok();mergeState.un=termAuto(null,true);mergeState.ul=termAuto.ul.slice();return Math.max(0,add-mergeState.un)}
-function mergeReport(){var L={ok:'받음',mod:'고침',no:'뺌'},tl=mergeState.tl||[],ul=mergeState.ul||[],nl=mergeState.nl||[],ml=mergeState.ml||[];if(!tl.length&&!ul.length&&!nl.length&&!ml.length)return false;var h='<h3 id="shT">합친 결과에서 확인할 것</h3>';
+function mergeState(o){var M=mergeState,add=Object.keys(o.c).filter(function(k){return !S.c[k]}).length,bf={},bd={};Object.keys(S.f).forEach(function(k){bf[k]=S.f[k]});D.anchors.forEach(function(a){bd[a.f]=F(a.f)});
+  Object.keys(o.c).forEach(function(k){S.c[k]=1});Object.keys(o.s).forEach(function(k){S.s[k]=1});M.conf=0;M.tconf=0;M.tl=[];M.nl=[];M.ml=[];M.cl=[];M.dl=[];
+  Object.keys(o.f).forEach(function(k){if(o.f[k]===''||/^(ov_|un_|au_)/.test(k))return;
+    if(/^t_/.test(k)&&S.f[k]&&S.f[k]!==o.f[k]){M.tconf++;M.tl.push({k:k.slice(2),a:S.f[k],b:o.f[k],t:o.f[k]==='mod'?String(o.f['tm_'+k.slice(2)]||''):''});return}
+    if(/^tm_/.test(k)&&!bf['t_'+k.slice(3)]){S.f[k]=o.f[k];return}
+    if(/^(m_|tm_|memo$)/.test(k)&&S.f[k]&&S.f[k]!==o.f[k]){M.conf++;if(/^tm_/.test(k)&&bf['t_'+k.slice(3)]==='mod'&&o.f['t_'+k.slice(3)]==='mod')M.cl.push({k:k.slice(3),a:String(S.f[k]),b:String(o.f[k])});return}
+    if(!S.f[k]||o.ts>S.ts){if(/^t_/.test(k)&&o.f[k]==='no'&&S.f[k]!=='no'&&isCore(k.slice(2)))M.nl.push(k.slice(2));S.f[k]=o.f[k]}});
+  ((D.terms&&D.terms.core)||[]).forEach(function(k){var tm=String(S.f['tm_'+k]||'');if(S.f['t_'+k]==='mod'&&(bf['t_'+k]!=='mod'||(tm&&tm!==String(bf['tm_'+k]||''))))M.ml.push({k:k,t:tm})});
+  D.anchors.forEach(function(a){var n=F(a.f);if(n!==bd[a.f])M.dl.push({n:a.name,a:bd[a.f],b:n})});
+  M.nl.concat(M.ml.map(function(x){return x.k})).forEach(function(k){D.stages.forEach(function(s){items(s).forEach(function(i){if(i.tauto&&i.term&&i.term.indexOf(k)>=0)S.f['ov_'+i.id]=''})})});applyTok();M.un=termAuto(null,true);M.ul=termAuto.ul.slice();return Math.max(0,add-M.un)}
+function mergeReport(){var L={ok:'받음',mod:'고침',no:'뺌'},M=mergeState,tl=M.tl||[],ul=M.ul||[],nl=M.nl||[],ml=M.ml||[],cl=M.cl||[],dl=M.dl||[];if(!tl.length&&!ul.length&&!nl.length&&!ml.length&&!cl.length&&!dl.length)return false;
+  var h='<h3 id="shT">합친 결과에서 확인할 것</h3>',fd=function(v){var d=pd(v);return d?md(d):'없음'};
+  if(dl.length)h+='<p>받은 진행 상황에 든 날짜로 바뀌었어요. 기한과 특약의 날짜도 함께 움직여요. 틀리면 일정 화면에서 고치세요.</p><ul class="mrep">'+dl.map(function(x){return '<li><b>'+esc(x.n)+'</b> '+esc(fd(x.a))+'에서 '+esc(fd(x.b))+'로</li>'}).join('')+'</ul>';
   if(nl.length)h+='<p>받은 답에 꼭 지킬 조항의 뺌이 있어요.</p><ul class="mrep">'+nl.map(function(k){return '<li><b>'+esc(k)+'</b> 뺌</li>'}).join('')+'</ul>';
-  if(ml.length)h+='<p>받은 답에 꼭 지킬 조항의 고침이 있어요. 고친 내용이 물러설 선 안인지 보고 계약 단계에서 직접 체크하세요.</p><ul class="mrep">'+ml.map(function(x){return '<li><b>'+esc(x.k)+'</b> 고침'+(x.t?': '+esc(x.t):' · 고친 내용은 아직 없어요')+'</li>'}).join('')+'</ul>';
-  if(tl.length)h+='<p>임대인 답이 서로 달라요. 내 답을 남겼어요. 맞는 쪽을 특약 화면에서 다시 눌러 주세요.</p><ul class="mrep">'+tl.map(function(x){return '<li><b>'+esc(x.k)+'</b> 내 답 '+(L[x.a]||'없음')+' / 받은 답 '+(L[x.b]||'없음')+'</li>'}).join('')+'</ul>';
-  if(ul.length)h+='<p>'+(nl.length?'꼭 지킬 조항이 뺌이라 체크를 푼 항목이에요.':'임대인 답이 달라져 체크를 푼 항목이에요.')+'</p>'+'<ul class="mrep">'+ul.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>';
-  openSheet(h+'<div class="acts"><button class="btn" data-act="terms">특약 화면 열기</button><button class="btn ghost" data-act="close">닫기</button></div>');return true}
-function confTxt(){return (mergeState.conf?' · 서로 다른 답 '+mergeState.conf+'개는 내 것을 남겼어요':'')+((mergeState.tconf||mergeState.un||(mergeState.nl||[]).length||(mergeState.ml||[]).length)?' · 임대인 답에 확인할 것이 있어요':'')}
+  if(ml.length)h+='<p>받은 답에 꼭 지킬 조항의 고침이 있어요. 고친 내용이 물러설 선 안인지 보세요. 아직 체크 전이면 직접 체크하고, 이미 체크했으면 그대로 둘지 정하세요.</p><ul class="mrep">'+ml.map(function(x){return '<li><b>'+esc(x.k)+'</b> 고침'+(x.t?': '+esc(x.t):' · 고친 내용은 아직 없어요')+'</li>'}).join('')+'</ul>';
+  if(cl.length)h+='<p>고친 내용이 서로 달라요. 내 것을 남겼어요. 맞는 쪽을 특약 화면에서 적어 주세요.</p><ul class="mrep">'+cl.map(function(x){return '<li><b>'+esc(x.k)+'</b> 내 것: '+esc(x.a)+' / 받은 것: '+esc(x.b)+'</li>'}).join('')+'</ul>';
+  if(tl.length)h+='<p>임대인 답이 서로 달라요. 내 답을 남겼어요. 맞는 쪽을 특약 화면에서 다시 눌러 주세요.</p><ul class="mrep">'+tl.map(function(x){return '<li><b>'+esc(x.k)+'</b> 내 답 '+(L[x.a]||'없음')+' / 받은 답 '+(L[x.b]||'없음')+(x.t?': '+esc(x.t):'')+'</li>'}).join('')+'</ul>';
+  if(ul.length)h+='<p>'+(nl.length?'꼭 지킬 조항이 뺌이라 체크를 푼 항목이에요.':'임대인 답이 달라져 체크를 푼 항목이에요.')+'</p><ul class="mrep">'+ul.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>';
+  var tb=tl.length||ul.length||nl.length||ml.length||cl.length;
+  openSheet(h+'<div class="acts">'+(tb?'<button class="btn" data-act="terms">특약 화면 열기</button>':'')+'<button class="btn'+(tb?' ghost':'')+'" data-act="close">닫기</button></div>');return true}
+function confTxt(){var M=mergeState;return (M.conf?' · 서로 다른 답 '+M.conf+'개는 내 것을 남겼어요':'')+((M.tconf||M.un||(M.nl||[]).length||(M.ml||[]).length)?' · 임대인 답에 확인할 것이 있어요':'')+((M.dl||[]).length?' · 날짜가 바뀌었어요':'')}
 function pageUrl(){return location.href.split('#')[0]}
 function openOut(){var u=pageUrl();
   if(inKakao){var k=u;if(Object.keys(S.c).length){var c0=lite();if(c0.length<1800)k+='#i='+c0}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(k);return}
