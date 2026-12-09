@@ -545,7 +545,9 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .bar span::before{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.6),rgba(255,255,255,0));transform:translateX(-120%)}
 .bar.bump span::before{animation:barsheen 1.1s ease-out}
 .bar.full span{background:linear-gradient(180deg,var(--sheen),rgba(255,255,255,0) 55%,rgba(0,0,0,.07)),linear-gradient(90deg,var(--good2),var(--good))}
-.bar.tick::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;border-radius:999px;background:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) calc(25% - 1px),var(--tick) calc(25% - 1px),var(--tick) 25%)}
+/* 눈금은 채운 부분 밑에 깐다(위에 그리면 채운 막대가 금 간 것처럼 보인다). 반복 무늬 대신 1px 세 줄 */
+.bar.tick::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;border-radius:999px;z-index:0;background:linear-gradient(var(--tick),var(--tick)) 25% 0/1px 100% no-repeat,linear-gradient(var(--tick),var(--tick)) 50% 0/1px 100% no-repeat,linear-gradient(var(--tick),var(--tick)) 75% 0/1px 100% no-repeat}
+.bar>span{z-index:1}
 @keyframes barin{from{transform:scaleX(.001)}to{transform:scaleX(1)}}
 @keyframes barsheen{from{transform:translateX(-120%)}to{transform:translateX(330%)}}
 .st .bar{height:7px}.st .bar span::after{width:4px;height:4px;margin-top:-2px}
@@ -601,6 +603,21 @@ body{background:radial-gradient(1100px 460px at 50% -160px,var(--glow),rgba(0,0,
 .card.hero{display:block;padding:18px 18px 12px}
 .hero .htop{display:flex;gap:18px;align-items:center}
 .hero .tl{margin-top:16px;padding:0}
+/* 어두운 화면에서 빈 막대 바탕이 묻히지 않게 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bar,:root:not([data-theme="light"]) .gbar button i{background:rgba(255,255,255,.11)}}
+:root[data-theme="dark"] .bar,:root[data-theme="dark"] .gbar button i{background:rgba(255,255,255,.11)}
+.stp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:20px 0 8px}
+.stp .sc{position:relative;height:14px}
+.stp .ln{position:absolute;left:1.5px;top:5px;height:4px;width:calc(100% + 6px);border-radius:2px;background:var(--hero-tr);overflow:visible}
+.stp .s3 .ln{width:calc(100% - 1.5px)}
+.stp .ln b{position:relative;display:block;height:100%;border-radius:2px;background:var(--gold)}
+.stp .s2 .ln b{background:var(--accent)}.stp .s3 .ln b{background:var(--good)}
+.stp .ln b.go::after{content:"";position:absolute;right:-5px;top:-3px;width:10px;height:10px;border-radius:50%;background:inherit;box-shadow:0 0 0 2px var(--hero-a)}
+.stp .sc>i{position:absolute;left:-5.5px;top:0;width:14px;height:14px;border-radius:50%;box-sizing:border-box;border:2.5px solid var(--edge);background:var(--hero-a);z-index:1}
+.stp .s2>i{border-color:var(--gold)}.stp .s3>i{border-color:var(--accent)}
+.stp .sc.on>i{background:var(--edge)}.stp .s2.on>i{background:var(--gold)}.stp .s3.on>i{background:var(--accent)}
+.stp .sc.nx>i{box-shadow:0 0 0 4px var(--hero-tr)}
+.hero .stp+.dd3{margin-top:0}
 .hero .tlb{height:10px;border-radius:5px;background:var(--hero-tr)}
 .hero .tlb .s1{background:var(--edge)}
 .hero .tlp{height:9px}
@@ -874,7 +891,7 @@ var ringPrev=0,phOpen={};
 function ringSet(){var o=anchorDate('o');return (o&&diff(o)<0)?progPost():progAll()}
 function heroHTML(){var p=ringSet(),pp=progPost(),C=2*Math.PI*46,okS=cloud.ok||canStore,o=anchorDate('o'),after=!!(o&&diff(o)<0),ht=heroTxt(progAll(),pp);
   return '<div class="card hero"><div class="htop"><div class="ring'+(p.pct===100?' full':'')+'"><svg viewBox="0 0 108 108"><circle class="tr" cx="54" cy="54" r="46"/><circle class="fg" cx="54" cy="54" r="46" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-ringPrev/100)).toFixed(1)+'" id="ringFg"/></svg><div class="num"><div><b id="ringN">'+ringPrev+'%</b><span>'+(after?'오픈 뒤':'오픈까지')+'</span></div></div></div>'
-   +'<div class="txt"><h1>'+ht.h+'</h1><p>'+ht.s+(okS?'':'. 지금은 저장이 안 되는 브라우저예요.')+'</p></div></div>'+tlHTML()+ddHTML()+'</div>'}
+   +'<div class="txt"><h1>'+ht.h+'</h1><p>'+ht.s+(okS?'':'. 지금은 저장이 안 되는 브라우저예요.')+'</p></div></div>'+stpHTML()+ddHTML()+'</div>'}
 function paintRing(){var p=ringSet(),C=2*Math.PI*46;requestAnimationFrame(function(){requestAnimationFrame(function(){var fg=$('#ringFg');if(fg)fg.style.strokeDashoffset=(C*(1-p.pct/100)).toFixed(1)})});var rn=$('#ringN');if(rn)countTo(rn,p.pct,'%');ringPrev=p.pct}
 function gateList(){var c=anchorDate('c'),ms=[];if(!c||diff(c)<0)return ms;D.stages.forEach(function(st){items(st).forEach(function(i){var d=dueOf(i);if(i.must&&d&&d.getTime()<=c.getTime())ms.push({i:i,h:st.hash})})});return ms}
 function statHTML(day){var a=[],ms=day?[]:gateList(),left=ms.filter(function(m){return !S.c[m.i.id]}).length,od=overdue().length,cs=day?0:callsSoon();
@@ -1170,9 +1187,16 @@ function wsGo(id){var w=(D.sheets||[]).filter(function(x){return x.id===id})[0];
 function gbarHTML(st){if(st.groups.length<2)return '';return '<div class="gbar" id="gbar">'+st.groups.map(function(g,i){var d=g.items.filter(function(x){return S.c[x.id]}).length,n=g.items.length;return '<button data-gj="'+i+'"'+(d===n?' class="full"':'')+'>'+esc(g.title)+'<b>'+d+' / '+n+'</b><i><span style="width:'+Math.round(d/n*100)+'%"></span></i></button>'}).join('')+'</div>'}
 function paintGbar(st){var g=$('#gbar');if(!g||!st||!st.groups)return;$$('button',g).forEach(function(b,i){var gr=st.groups[i];if(!gr)return;var d=gr.items.filter(function(x){return S.c[x.id]}).length,n=gr.items.length;$('b',b).textContent=d+' / '+n;$('span',b).style.width=Math.round(d/n*100)+'%';b.classList.toggle('full',d===n)})}
 function bizCount(a,b){var n=0,d=addD(a,0);while(d<b){if(!isOff(d))n++;d=addD(d,1)}return n}
+/* 단계형 진행 막대: 점은 아래 세 날짜 카드의 왼쪽 선 위에 오고, 점 사이 선은 지난 날만큼 찬다.
+   날짜 비례 띠는 같은 폭의 카드와 위치가 어긋나 보여서 바꿨다. 마지막 선은 오픈 뒤 30일. */
+function stpHTML(){var c=anchorDate('c'),b=anchorDate('b'),o=anchorDate('o');if(!c||!b||!o||!(c<=b&&b<o))return '';
+  var t=today(),A=[c,b,o],E=[b,o,addD(o,30)],nx=-1,lab=['계약일에서 잔금일까지','잔금일에서 오픈일까지','오픈 뒤 30일'],al=[];
+  A.forEach(function(d,i){if(nx<0&&t<d)nx=i});
+  var h=A.map(function(d,i){var f=Math.max(0,Math.min(1,(t-d)/(E[i]-d)));al.push(lab[i]+' '+Math.round(f*100)+'%');
+    return '<span class="sc s'+(i+1)+(t>=d?' on':(i===nx?' nx':''))+'"><span class="ln"><b'+(f>0&&f<1?' class="go"':'')+' style="width:'+(f*100).toFixed(1)+'%"></b></span><i></i></span>'}).join('');
+  return '<div class="stp" role="img" aria-label="지난 날로 본 일정 진행. '+al.join(', ')+'">'+h+'</div>'}
 function tlHTML(){var c=anchorDate('c'),b=anchorDate('b'),o=anchorDate('o');if(!c||!b||!o||!(c<=b&&b<o))return '';var t=today(),a=addD(c<t?c:t,-3),z=addD(o,4),span=(z-a)/864e5,P=function(d){return Math.max(0,Math.min(100,(d-a)/864e5/span*100))},W=function(x,y){return 'left:'+P(x).toFixed(2)+'%;width:'+(P(y)-P(x)).toFixed(2)+'%'};
-  var h='<div class="tl" role="img" aria-label="계약일 '+md(c)+', 잔금일 '+md(b)+', 오픈일 '+md(o)+'을 한 줄로 그린 일정. 옅은 칸은 관공서와 업체가 쉬는 날"><div class="tlb"><span class="s1" style="'+W(a,c)+'"></span><span class="s2" style="'+W(c,b)+'"></span><span class="s3" style="'+W(b,o)+'"></span>';
-  var rn=[];D.holidays.slice().sort().forEach(function(x){var d=pd(x);if(!d||d<a||d>=z)return;var l=rn[rn.length-1];if(l&&ymd(l[1])===ymd(d))l[1]=addD(d,1);else rn.push([d,addD(d,1)])});rn.forEach(function(r){h+='<span class="off" style="'+W(r[0],r[1])+'"></span>'});
+  var h='<div class="tl" role="img" aria-label="계약일 '+md(c)+', 잔금일 '+md(b)+', 오픈일 '+md(o)+'을 한 줄로 그린 일정"><div class="tlb"><span class="s1" style="'+W(a,c)+'"></span><span class="s2" style="'+W(c,b)+'"></span><span class="s3" style="'+W(b,o)+'"></span>';
   h+='</div><div class="tlp"><i style="left:'+P(c).toFixed(2)+'%"></i><i style="left:'+P(b).toFixed(2)+'%"></i><i style="left:'+P(o).toFixed(2)+'%"></i>'+(t>=a&&t<=z?'<i class="now" style="left:'+P(t).toFixed(2)+'%"></i>':'')+'</div>';
   return h+'</div>'}
 function calHTML(){var b=anchorDate('b'),o=anchorDate('o');if(!b||!o||!(b<o)||(o-b)/864e5>70)return '';var due={};D.stages.forEach(function(s){items(s).forEach(function(i){var d=dueOf(i);if(d&&!S.c[i.id]){var k=ymd(d);due[k]=(due[k]||0)+1}})});
